@@ -1,0 +1,16 @@
+{
+  "file_path": "/workspace/football.sqlite",
+  "file_size_bytes": 597754880,
+  "total_4k_pages": 145936,
+  "sampled_offsets": 2048,
+  "unmodified_offsets": 2028,
+  "unmodified_4way_shared_pfn": 0,
+  "unmodified_4way_shared_pct": 0.0,
+  "unmodified_all_idax_aperture": 0,
+  "modified_offsets": 20,
+  "modified_write_isolated": 20,
+  "modified_with_private_ram": 20,
+  "unique_host_pfns": 4715,
+  "total_present_vm_page_refs": 8192,
+  "dedup_ratio": 1.737
+}

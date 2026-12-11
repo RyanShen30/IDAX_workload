@@ -1,0 +1,2 @@
+step	command
+000	npm ci --offline --cache /opt/offline-cache/npm-cache

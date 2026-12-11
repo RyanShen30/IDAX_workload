@@ -1,0 +1,11 @@
+step	command
+000	ls -la /app/
+001	python3 --version && pip list 2>/dev/null | head -50
+002	sed 's/^ *//' /probe/input/source-constraints.txt > /tmp/c.txt && pip install -c /tmp/c.txt datasets transformers tokenizers 2>&1 | tail -5
+003	mkdir -p /root/.cache && tar -C /root/.cache -xf /opt/offline-cache/hf-cache.tar && cp /opt/offline-cache/train-00000-of-00001.parquet /app/train-00000-of-00001.parquet && ls -lh /app/train-00000-of-00001.parquet
+004	cat /opt/offline-cache/README.md
+005	"python3 -c ""import pyarrow.parquet as pq; print(pq.read_schema('/app/train-00000-of-00001.parquet'))"""
+006	ls -la /root/.cache/huggingface/hub /root/.cache/huggingface/datasets
+007	head -100 /opt/offline-cache/README.md
+008	python3 /probe/input/009-read.py
+009	"mkdir -p /app && sed 's|f""https://huggingface.co/datasets/{DATASET}/resolve/main/metadata/train-00000-of-00001.parquet""|""/app/train-00000-of-00001.parquet""|g' /probe/input/010.payload > /app/count_tokens.py && chmod +x /app/count_tokens.py"

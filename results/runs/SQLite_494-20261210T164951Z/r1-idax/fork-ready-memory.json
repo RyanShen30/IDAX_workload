@@ -1,0 +1,257 @@
+{
+  "physical_union_bytes": 2606411776,
+  "file_cache_union_bytes": 631717888,
+  "regular_guest_cache_bytes": 621113344,
+  "source_body_cache_bytes": 10604544,
+  "source_index_cache_bytes": 6348800,
+  "body_io_fds": [
+    {
+      "pid": 1143296,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317672",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143296,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317701",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143296,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-SUCCRv/native/upper-2-cf99ca0b-0b96-48ce-a63a-723f71bf3814.data",
+      "flags": "02140002",
+      "direct": true
+    },
+    {
+      "pid": 1143474,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317672",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143474,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317701",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143474,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/native/upper.data",
+      "flags": "02140002",
+      "direct": true
+    },
+    {
+      "pid": 1143475,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317672",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143475,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317701",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143475,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-MQFS6j/native/upper.data",
+      "flags": "02140002",
+      "direct": true
+    },
+    {
+      "pid": 1143476,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317672",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143476,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317701",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1143476,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-m4xVs1/native/upper.data",
+      "flags": "02140002",
+      "direct": true
+    }
+  ],
+  "cgroup_memory_peak_bytes": 3101659136,
+  "cgroup_memory_current_bytes": 3101020160,
+  "files": [
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/root.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317829,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317672",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317672,
+      "resident_bytes": 9887744
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317701",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317701,
+      "resident_bytes": 700416
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317675",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317675,
+      "resident_bytes": 4198400
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/idax-restored/source-2049-25317791",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317791,
+      "resident_bytes": 2097152
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/native/upper.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317876,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-9v58EO/native/upper.index",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317878,
+      "resident_bytes": 8192
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-MQFS6j/idax-restored/root.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317843,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-MQFS6j/native/upper.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317877,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-MQFS6j/native/upper.index",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317879,
+      "resident_bytes": 8192
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-SUCCRv/native/index-2-25b07ee3-65a6-407d-90c3-13a5815fb4c6.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317792,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-SUCCRv/native/upper-2-cf99ca0b-0b96-48ce-a63a-723f71bf3814.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317789,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-SUCCRv/native/upper-2-cf99ca0b-0b96-48ce-a63a-723f71bf3814.index",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317790,
+      "resident_bytes": 8192
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-m4xVs1/idax-restored/root.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317848,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-m4xVs1/native/upper.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 25317880,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-m4xVs1/native/upper.index",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317881,
+      "resident_bytes": 8192
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260dc-dd59-7ed0-aacc-e67c7429aa6e/01a260dc-f227-73c0-b5a7-0a7cb59bcc09/idax/root.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 25317796,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260dc-dd59-7ed0-aacc-e67c7429aa6e/01a260dc-f227-73c0-b5a7-0a7cb59bcc09/mem_overlaybd/overlaybd.commit",
+      "kind": "ram",
+      "device": 2049,
+      "inode": 25317799,
+      "resident_bytes": 1396801536
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1143204,
+      "resident_pfn_bytes": 72708096
+    },
+    {
+      "pid": 1143233,
+      "resident_pfn_bytes": 17100800
+    },
+    {
+      "pid": 1143296,
+      "resident_pfn_bytes": 16752640
+    },
+    {
+      "pid": 1143332,
+      "resident_pfn_bytes": 883924992
+    },
+    {
+      "pid": 1143474,
+      "resident_pfn_bytes": 16191488
+    },
+    {
+      "pid": 1143475,
+      "resident_pfn_bytes": 16130048
+    },
+    {
+      "pid": 1143476,
+      "resident_pfn_bytes": 16171008
+    },
+    {
+      "pid": 1143526,
+      "resident_pfn_bytes": 125325312
+    },
+    {
+      "pid": 1143546,
+      "resident_pfn_bytes": 125280256
+    },
+    {
+      "pid": 1143564,
+      "resident_pfn_bytes": 124542976
+    }
+  ],
+  "scope": "L1 host PFN union: cgroup processes plus resident runtime backing; file cache = guest regular-file cache plus rootfs source bodies",
+  "stage": "fork-ready",
+  "monotonic_ns": 122560324387478,
+  "sandbox_count": 4
+}

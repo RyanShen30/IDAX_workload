@@ -1,0 +1,82 @@
+{
+  "physical_union_bytes": 1594482688,
+  "file_cache_union_bytes": 307511296,
+  "regular_guest_cache_bytes": 202534912,
+  "source_body_cache_bytes": 104976384,
+  "source_index_cache_bytes": 4227072,
+  "body_io_fds": [
+    {
+      "pid": 1057216,
+      "path": "/data/workload_pilot_runtime/runtime/native-cache/base-01a2608e-a0bb-7482-a28b-99f1d5ab9260/base.data",
+      "flags": "02140000",
+      "direct": true
+    },
+    {
+      "pid": 1057216,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-GU0xUH/native/upper.data",
+      "flags": "02140002",
+      "direct": true
+    }
+  ],
+  "cgroup_memory_peak_bytes": 1940254720,
+  "cgroup_memory_current_bytes": 1939976192,
+  "files": [
+    {
+      "path": "/data/workload_pilot_runtime/runtime/native-cache/base-01a2608e-a0bb-7482-a28b-99f1d5ab9260/root.json",
+      "kind": "index",
+      "device": 2049,
+      "inode": 23365036,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/native-cache/base-01a2608e-a0bb-7482-a28b-99f1d5ab9260/base.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 23365016,
+      "resident_bytes": 104972288
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/native-cache/base-01a2608e-a0bb-7482-a28b-99f1d5ab9260/root.nodes",
+      "kind": "index",
+      "device": 2049,
+      "inode": 23365031,
+      "resident_bytes": 4198400
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-GU0xUH/native/upper.data",
+      "kind": "body",
+      "device": 2049,
+      "inode": 23365040,
+      "resident_bytes": 4096
+    },
+    {
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-GU0xUH/native/upper.index",
+      "kind": "index",
+      "device": 2049,
+      "inode": 23365044,
+      "resident_bytes": 24576
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1057124,
+      "resident_pfn_bytes": 53493760
+    },
+    {
+      "pid": 1057153,
+      "resident_pfn_bytes": 10911744
+    },
+    {
+      "pid": 1057216,
+      "resident_pfn_bytes": 16211968
+    },
+    {
+      "pid": 1057252,
+      "resident_pfn_bytes": 1520123904
+    }
+  ],
+  "scope": "L1 host PFN union: cgroup processes plus resident runtime backing; file cache = guest regular-file cache plus rootfs source bodies",
+  "stage": "prefix",
+  "monotonic_ns": 119103633873192,
+  "sandbox_count": 1
+}

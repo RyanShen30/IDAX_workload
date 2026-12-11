@@ -1,0 +1,33 @@
+{
+  "task_id": "dbt-incremental-late-arriving-sales",
+  "archive_dir": null,
+  "source_image": null,
+  "image": "localhost:15000/pilot/dbt-retail:v1",
+  "workdir": "/app/dbt_models_duckdb",
+  "cpus": 2,
+  "memory_mib": 3072,
+  "step_timeout_s": 300,
+  "prefix_steps": [
+    "000",
+    "001",
+    "002"
+  ],
+  "suffix_steps": [
+    "003",
+    "004",
+    "005"
+  ],
+  "total_archive_steps": 6,
+  "has_input_bundle": false,
+  "env": {
+    "DB_TYPE": "duckdb",
+    "DUCKDB_PATH": "/app/database/retail.duckdb",
+    "DBT_PROJECT_DIR_DUCKDB": "/app/dbt_models_duckdb",
+    "DBT_PROFILES_DIR": "/app/dbt_models_duckdb",
+    "DBT_SEND_ANONYMOUS_USAGE_STATS": "False"
+  },
+  "prefix_env": {},
+  "suffix_env": {},
+  "cow_probe_file": "/app/database/retail.duckdb",
+  "cow_probe_samples": 2048
+}

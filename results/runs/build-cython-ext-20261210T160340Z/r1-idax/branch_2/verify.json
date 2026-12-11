@@ -1,0 +1,23 @@
+{
+  "pytest_counts_s81": [
+    [
+      "18",
+      "passed"
+    ],
+    [
+      "18",
+      "passed"
+    ]
+  ],
+  "snippet_out": [
+    "snippet out: 6.999999999999998"
+  ],
+  "so_count": 4,
+  "so_files": [
+    "/app/pyknotid/pyknotid/cinvariants.cpython-313-x86_64-linux-gnu.so",
+    "/app/pyknotid/pyknotid/simplify/coctree.cpython-313-x86_64-linux-gnu.so",
+    "/app/pyknotid/pyknotid/spacecurves/ccomplexity.cpython-313-x86_64-linux-gnu.so",
+    "/app/pyknotid/pyknotid/spacecurves/chelpers.cpython-313-x86_64-linux-gnu.so"
+  ],
+  "task": "build-cython-ext"
+}

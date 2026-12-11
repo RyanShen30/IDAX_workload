@@ -1,0 +1,100 @@
+step	command
+003	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+# Heavy random reads & full-table XML scan across untouched Match/Player/Team pages
+xml_agg = cur.execute('''
+    SELECT season, count(*),
+           sum(home_team_goal + away_team_goal),
+           sum(coalesce(length(goal), 0) + coalesce(length(shoton), 0) + coalesce(length(possession), 0))
+    FROM Match GROUP BY season ORDER BY season
+''').fetchall()
+rand_ids = [r[0] for r in cur.execute('SELECT match_api_id FROM Match ORDER BY (match_api_id * 2654435761) % 1000003 LIMIT 5000').fetchall()]
+pt_sum = sum(cur.execute('SELECT coalesce(length(goal),0)+coalesce(length(card),0) FROM Match WHERE match_api_id=?', (mid,)).fetchone()[0] for mid in rand_ids)
+print('branch0_reads:', len(xml_agg), pt_sum)
+conn.close()
+PY"
+004	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+# Exact SQLite_494 paired VALUES update (branch 0 canonical fix)
+cur.execute('''
+    WITH updates(player_api_id, date, new_rating) AS (
+        VALUES (505942, '2016-02-18 00:00:00', 11),
+               (155782, '2015-10-16 00:00:00', 20)
+    )
+    UPDATE Player_Attributes
+    SET overall_rating = (
+        SELECT u.new_rating FROM updates u
+        WHERE u.player_api_id = Player_Attributes.player_api_id
+          AND u.date = Player_Attributes.date
+    )
+    WHERE EXISTS (
+        SELECT 1 FROM updates u
+        WHERE u.player_api_id = Player_Attributes.player_api_id
+          AND u.date = Player_Attributes.date
+    )
+''')
+c1 = cur.rowcount
+# Round 1 localized batch update (2000 rows in 2016)
+cur.execute('''
+    CREATE TEMP TABLE batch1 AS
+    SELECT id, player_api_id, date,
+           CASE WHEN overall_rating < 90 THEN overall_rating + 1 ELSE overall_rating END AS new_r
+    FROM Player_Attributes
+    WHERE date LIKE '2016%' AND player_api_id NOT IN (505942, 155782)
+    ORDER BY id LIMIT 2000
+''')
+cur.execute('CREATE INDEX temp.idx_b1 ON batch1(id);')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET overall_rating = (SELECT b.new_r FROM batch1 b WHERE b.id = Player_Attributes.id)
+    WHERE id IN (SELECT id FROM batch1)
+''')
+c2 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+print('branch0_r1:', c1, c2, ckpt)
+conn.close()
+PY"
+005	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+# Round 2 localized batch update (next 2000 rows in 2016) + post-update verification reads
+cur.execute('''
+    CREATE TEMP TABLE batch2 AS
+    SELECT id, player_api_id, date,
+           CASE WHEN potential < 95 THEN potential + 1 ELSE potential END AS new_p
+    FROM Player_Attributes
+    WHERE date LIKE '2016%' AND player_api_id NOT IN (505942, 155782)
+    ORDER BY id LIMIT 2000 OFFSET 2000
+''')
+cur.execute('CREATE INDEX temp.idx_b2 ON batch2(id);')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET potential = (SELECT b.new_p FROM batch2 b WHERE b.id = Player_Attributes.id)
+    WHERE id IN (SELECT id FROM batch2)
+''')
+c3 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+v = cur.execute('''
+    SELECT player_api_id, date, overall_rating
+    FROM Player_Attributes
+    WHERE (player_api_id=505942 AND date='2016-02-18 00:00:00')
+       OR (player_api_id=155782 AND date='2015-10-16 00:00:00')
+    ORDER BY player_api_id
+''').fetchall()
+m_check = cur.execute('SELECT count(*), sum(coalesce(length(shoton),0) + coalesce(length(shotoff),0)) FROM Match').fetchone()
+print('branch0_r2:', c3, ckpt, v, m_check)
+conn.close()
+PY"

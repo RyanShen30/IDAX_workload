@@ -1,0 +1,20 @@
+{
+  "dbt_test_rc": 0,
+  "dq_avg_score": 85.6824,
+  "dq_rows": 2015,
+  "dss_rows": 1204,
+  "dss_sum_orders": 2015,
+  "dss_sum_revenue": 748252.84,
+  "ids_rows": 2015,
+  "ids_sum_grand_total": 748252.84,
+  "ovh_distinct_orders": 2015,
+  "ovh_rows": 2015,
+  "ovh_sum_grand_total": 748252.84,
+  "pytest_errors": 0,
+  "pytest_failed": 0,
+  "pytest_passed": 34,
+  "pytest_rc": 0,
+  "task": "dbt-incremental-late-arriving-sales",
+  "wf_rows": 1204,
+  "wf_sum_settled_revenue": 748252.84
+}

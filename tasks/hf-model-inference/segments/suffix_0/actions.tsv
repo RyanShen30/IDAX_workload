@@ -1,0 +1,45 @@
+step	command
+005	"cd /app && nohup python3 app.py > /app/service.log 2>&1 & pid=$!; printf ""%s\n"" ""$pid"" > /probe/work/service.pid; echo ""started pid $pid"""
+006	"sleep 8 && cat /app/service.log && echo ""---TEST POSITIVE---"" && curl -s -X POST http://localhost:5000/sentiment -H ""Content-Type: application/json"" -d '{""text"": ""I absolutely loved this movie, it was wonderful!""}' && echo && echo ""---TEST NEGATIVE---"" && curl -s -X POST http://localhost:5000/sentiment -H ""Content-Type: application/json"" -d '{""text"": ""This was terrible and I hated every minute of it.""}'"
+007	"python3 - <<'EOF'
+import json, urllib.request
+
+def post(payload, raw=False):
+    data = payload if isinstance(payload, (bytes, str)) else json.dumps(payload).encode()
+    req = urllib.request.Request(""http://127.0.0.1:5000/sentiment"", data=data,
+                                 headers={""Content-Type"": ""application/json""}, method=""POST"")
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+print(""positive:"", post({""text"": ""I absolutely loved this movie, it was wonderful!""}))
+print(""negative:"", post({""text"": ""This was terrible and I hated every minute of it.""}))
+print(""missing text:"", post({}))
+print(""non-string text:"", post({""text"": 123}))
+print(""empty text:"", post({""text"": ""   ""}))
+print(""no json body:"", post(""not json"", raw=True))
+EOF"
+008	"python3 - <<'EOF'
+import json, urllib.request
+
+req = urllib.request.Request(""http://127.0.0.1:5000/sentiment"", data=b""not json at all"",
+                             headers={""Content-Type"": ""application/json""}, method=""POST"")
+try:
+    with urllib.request.urlopen(req) as r:
+        print(""status:"", r.status, ""body:"", json.loads(r.read()))
+except urllib.error.HTTPError as e:
+    print(""status:"", e.code, ""body:"", json.loads(e.read()))
+EOF"
+009	"python3 - <<'EOF'
+import json, urllib.request
+req = urllib.request.Request(""http://127.0.0.1:5000/sentiment"",
+                             data=json.dumps({""text"": ""Great product, highly recommend!""}).encode(),
+                             headers={""Content-Type"": ""application/json""}, method=""POST"")
+with urllib.request.urlopen(req) as r:
+    print(""external-IP status:"", r.status, ""body:"", json.loads(r.read()))
+EOF
+ps aux | grep ""[a]pp.py"""
+010	"pid=""$(cat /probe/work/service.pid)""; ls -d /proc/$pid && cat /proc/$pid/cmdline | tr '\0' ' ' && echo && tail -5 /app/service.log"
+011	"pid=""$(cat /probe/work/service.pid)"" && kill ""$pid"" && for _ in $(seq 1 50); do [ -d ""/proc/$pid"" ] || break; sleep 0.1; done && test ! -d ""/proc/$pid"""

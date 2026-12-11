@@ -1,0 +1,2 @@
+step	command
+049	"cd /app && rm -f output.csv && time ./solve.sh && diff output.csv expected.csv && echo ""=== SOLVE.SH OUTPUT MATCHES EXPECTED ==="" ; cp input.csv /tmp/s_test.csv && vim -Nu NONE -n -Es /tmp/s_test.csv -S /app/apply_macros.vim && diff /tmp/s_test.csv expected.csv && echo ""=== -S SCRIPT VARIANT ALSO MATCHES ==="" && wc -l output.csv expected.csv && head -2 output.csv"

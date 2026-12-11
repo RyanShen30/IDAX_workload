@@ -1,0 +1,114 @@
+step	command
+000	"cat > /app/dbt_models_duckdb/profiles.yml <<'EOF'
+retail_dw_master:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ""/app/database/retail.duckdb""
+      threads: 2
+      settings:
+        memory_limit: ""1500MB""
+        threads: 2
+EOF
+python3 - <<'PY'
+import os, duckdb
+db = '/app/database/retail.duckdb'
+print('initial_db_bytes:', os.path.getsize(db))
+conn = duckdb.connect(db, read_only=True)
+tables = conn.execute(""SELECT count(*), sum(estimated_size) FROM duckdb_tables()"").fetchone()
+print('duckdb_tables_summary:', tables)
+# Explore key source & warehouse tables across the 483 MiB retail.duckdb
+queries = [
+    (""orders"", ""SELECT count(*), count(distinct ORDER_ID), round(sum(GRAND_TOTAL), 2), min(ORDERED_AT), max(CREATED_AT) FROM ORDERS.ORDERS""),
+    (""order_lines"", ""SELECT count(*), count(distinct PRODUCT_ID) FROM ORDERS.ORDER_LINES""),
+    (""price_history"", ""SELECT count(*), min(EFFECTIVE_DATE), max(EFFECTIVE_DATE), round(avg(UNIT_PRICE), 2) FROM PRODUCT.PRICE_HISTORY""),
+    (""web_page_views"", ""SELECT count(*), count(distinct SESSION_ID) FROM DIGITAL.WEB_PAGE_VIEWS""),
+    (""web_events"", ""SELECT count(*), count(distinct EVENT_TYPE) FROM DIGITAL.WEB_EVENTS""),
+    (""ga_events"", ""SELECT count(*) FROM RAW_GA.EVENTS""),
+    (""inv_tx"", ""SELECT count(*), sum(QUANTITY_CHANGE) FROM INVENTORY.INVENTORY_TRANSACTIONS""),
+    (""fct_sales"", ""SELECT count(*), round(sum(NET_AMOUNT), 2) FROM main.fct_sales""),
+    (""sap_bkpf_bseg"", ""SELECT (SELECT count(*) FROM RAW_SAP.BKPF), (SELECT count(*) FROM RAW_SAP.BSEG)""),
+    (""cust_inv_lines"", ""SELECT count(*) FROM FINANCE.CUSTOMER_INVOICE_LINES""),
+]
+for name, q in queries:
+    try:
+        print(name, conn.execute(q).fetchone())
+    except Exception as e:
+        print(name, 'err:', e)
+conn.close()
+PY"
+001	"mkdir -p /app/dbt_models_duckdb/models/marts/incremental
+cat > /app/dbt_models_duckdb/models/marts/incremental/order_version_history.sql <<'EOF'
+{{
+    config(
+        materialized='table',
+        schema='incremental_analytics'
+    )
+}}
+with source_orders as (
+    select
+        trim(ORDER_ID) as order_id,
+        cast(GRAND_TOTAL as decimal(18,2)) as grand_total,
+        trim(STATUS) as status,
+        trim(CUSTOMER_ID) as customer_id,
+        trim(CHANNEL_ID) as channel_id,
+        cast(ORDERED_AT as timestamp) as ordered_at,
+        cast(CREATED_AT as timestamp) as created_at
+    from {{ source('orders', 'ORDERS') }}
+    where TEST_ORDER_FLAG is null or TEST_ORDER_FLAG = 0
+),
+versioned as (
+    select
+        order_id, grand_total, status, customer_id, channel_id, ordered_at, created_at,
+        row_number() over (partition by order_id order by created_at asc) as version_num,
+        lead(created_at) over (partition by order_id order by created_at asc) as next_created_at,
+        row_number() over (partition by order_id order by created_at desc) as rev_rank
+    from source_orders
+)
+select
+    order_id, version_num, created_at as valid_from, next_created_at as valid_to,
+    case when rev_rank = 1 then 1 else 0 end as is_current,
+    grand_total, status, customer_id, channel_id, ordered_at, created_at
+from versioned
+order by order_id, version_num
+EOF
+cat > /app/dbt_models_duckdb/models/marts/incremental/incremental_daily_sales.sql <<'EOF'
+{{
+    config(
+        materialized='incremental',
+        unique_key='order_id',
+        schema='incremental_analytics'
+    )
+}}
+select
+    order_id,
+    cast(ordered_at as date) as order_date,
+    customer_id,
+    channel_id,
+    grand_total,
+    status,
+    ordered_at,
+    created_at,
+    current_timestamp as loaded_at,
+    {{ dbt.datediff(""ordered_at"", ""created_at"", ""day"") }} as arrival_latency_days,
+    version_num as version_count
+from {{ ref('order_version_history') }}
+where is_current = 1
+{% if is_incremental() %}
+  and created_at > (select {{ dbt.dateadd(""day"", ""-3"", ""max(created_at)"") }} from {{ this }})
+{% endif %}
+EOF
+dbt deps --profiles-dir .
+dbt run --profiles-dir . --select order_version_history incremental_daily_sales
+"
+002	"python3 - <<'PY'
+import os, duckdb
+db = '/app/database/retail.duckdb'
+conn = duckdb.connect(db)
+conn.execute(""CHECKPOINT;"")
+ovh = conn.execute(""SELECT count(*), round(sum(grand_total), 2) FROM main_incremental_analytics.order_version_history"").fetchone()
+ids = conn.execute(""SELECT count(*), round(sum(grand_total), 2) FROM main_incremental_analytics.incremental_daily_sales"").fetchone()
+conn.close()
+print('post_prefix_db_bytes:', os.path.getsize(db), 'ovh:', ovh, 'ids:', ids)
+PY"

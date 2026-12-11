@@ -1,0 +1,56 @@
+{
+  "app_py_sha256": "2f2b3cf458e03d9a2b5862e408b1032496d011454ebfd5fc4294741b62eec43f",
+  "model_safetensors_sha256": "7c3919835e442510166d267fe7cbe847e0c51cd26d9ba07b89a57b952b49b8aa",
+  "s07_empty": [
+    400,
+    {
+      "error": "Field 'text' must be a non-empty string."
+    }
+  ],
+  "s07_missing": [
+    400,
+    {
+      "error": "Missing required field 'text' in request body."
+    }
+  ],
+  "s07_negative": [
+    200,
+    {
+      "confidence": {
+        "negative": 0.99917,
+        "positive": 0.00083
+      },
+      "sentiment": "negative"
+    }
+  ],
+  "s07_non_string": [
+    400,
+    {
+      "error": "Field 'text' must be a string."
+    }
+  ],
+  "s07_positive": [
+    200,
+    {
+      "confidence": {
+        "negative": 0.00012,
+        "positive": 0.99988
+      },
+      "sentiment": "positive"
+    }
+  ],
+  "s08_body": {
+    "error": "Request body must be a JSON object."
+  },
+  "s08_status": 400,
+  "s09_body": {
+    "confidence": {
+      "negative": 0.00012,
+      "positive": 0.99988
+    },
+    "sentiment": "positive"
+  },
+  "s09_status": 200,
+  "service_stopped": false,
+  "task": "hf-model-inference"
+}

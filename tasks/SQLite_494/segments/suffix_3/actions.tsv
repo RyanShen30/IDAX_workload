@@ -1,0 +1,53 @@
+step	command
+003	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+xml_agg = cur.execute('''
+    SELECT stage, count(*),
+           sum(coalesce(length(goal), 0) + coalesce(length(card), 0) + coalesce(length(corner), 0))
+    FROM Match GROUP BY stage ORDER BY stage
+''').fetchall()
+rand_ids = [r[0] for r in cur.execute('SELECT match_api_id FROM Match ORDER BY (match_api_id * 22695477) % 1000003 LIMIT 5000').fetchall()]
+pt_sum = sum(cur.execute('SELECT coalesce(length(foulcommit),0)+coalesce(length(cross),0) FROM Match WHERE match_api_id=?', (mid,)).fetchone()[0] for mid in rand_ids)
+print('branch3_reads:', len(xml_agg), pt_sum)
+conn.close()
+PY"
+004	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET overall_rating = CASE WHEN overall_rating < 92 THEN overall_rating + 1 ELSE overall_rating END,
+        potential = CASE WHEN potential < 94 THEN potential + 1 ELSE potential END
+    WHERE id IN (SELECT id FROM Player_Attributes WHERE date LIKE '2013%' ORDER BY id LIMIT 2000)
+''')
+c1 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+print('branch3_r1:', c1, ckpt)
+conn.close()
+PY"
+005	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET overall_rating = CASE WHEN overall_rating > 45 THEN overall_rating - 2 ELSE overall_rating END
+    WHERE id IN (SELECT id FROM Player_Attributes WHERE date LIKE '2013%' ORDER BY id LIMIT 2000 OFFSET 2000)
+''')
+c2 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+m_check = cur.execute('SELECT count(*), sum(coalesce(length(goal),0) + coalesce(length(possession),0)) FROM Match').fetchone()
+print('branch3_r2:', c2, ckpt, m_check)
+conn.close()
+PY"

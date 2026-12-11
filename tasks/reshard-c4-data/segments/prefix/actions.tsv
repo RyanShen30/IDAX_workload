@@ -1,0 +1,41 @@
+step	command
+000	"ls -la /app && echo ""---"" && ls -la /app/c4_sample 2>/dev/null | head -50"
+001	ls /app/c4_sample | wc -l; du -sb /app/c4_sample; find /app/c4_sample -type f | xargs du -kb 2>/dev/null | sort -rn | head -5; find /app/c4_sample -type f -size +15M | wc -l; find /app/c4_sample -type d | head
+002	which uv python python3; uv --version 2>/dev/null; python3 --version; python --version 2>/dev/null; ls /app/.venv 2>/dev/null && echo VENV_EXISTS
+003	mkdir -p /app && cat /probe/input/004.payload > /app/pyproject.toml
+004	"cd /app && uv sync && uv run python -c ""import sys; print(sys.executable, sys.version)"""
+005	mkdir -p /app && cat /probe/input/006.payload > /app/compress.py && chmod +x /app/compress.py
+006	mkdir -p /app && cat /probe/input/007.payload > /app/decompress.py && chmod +x /app/decompress.py
+007	mkdir -p /app && cat /probe/input/008.payload > /app/compress.py
+008	mkdir -p /app && cat /probe/input/009.payload > /app/compress.py
+009	mkdir -p /app && cat /probe/input/010.payload > /app/decompress.py
+010	"mkdir -p /tmp/t1 && cp /app/c4_sample/c4-mini-0000{0,1,2,3,4,5,6,7,8,9}.jsonl /app/c4_sample/c4-mini-0001{0,1,2,3,4,5,6,7,8,9}.jsonl /app/c4_sample/c4-mini-0002{0,1,2,3,4,5,6,7,8,9}.jsonl /tmp/t1/ && ls /tmp/t1 | wc -l && python /app/compress.py /tmp/t1 /tmp/out1 && echo ""=== output tree ==="" && find /tmp/out1 | sort"
+011	"cd /tmp/t1 && for i in $(seq -w 0 39); do cp ""/app/c4_mini_placeholder"" /dev/null 2>/dev/null; done; ls /app/c4_sample | head -40 | while read f; do cp ""/app/c4_sample/$f"" /tmp/t1/; done; ls /tmp/t1 | wc -l && python /app/compress.py /tmp/t1 /tmp/out1 && echo ""=== output tree ==="" && find /tmp/out1 | sort && stat -c ""%s %n"" /tmp/out1/*"
+012	"cd /app && sed -i 's/RECORD_STRUCT = struct.Struct(""<IIIIIq"")/RECORD_STRUCT = struct.Struct(""<IIIIIIq"")/' compress.py decompress.py && grep -n ""RECORD_STRUCT = "" compress.py decompress.py"
+013	"python /app/compress.py /tmp/t1 /tmp/out1 && echo ""=== output tree ==="" && find /tmp/out1 | sort && stat -c ""%s %n"" /tmp/out1/group-*/* 2>/dev/null; stat -c ""%s %n"" /tmp/out1/* 2>/dev/null"
+014	"python /app/decompress.py /tmp/out1 && echo ""=== restored tree ==="" && ls /tmp/out1 | wc -l && diff -r /tmp/t1 /tmp/out1 && echo ""ROUNDTRIP OK: identical to original"""
+015	"mkdir -p /tmp/t2/a/b/c /tmp/t2/d /tmp/t2/e && head -c 100000 /dev/urandom > /tmp/t2/a/f1.bin && head -c 250000 /dev/urandom > /tmp/t2/a/b/f2.bin && head -c 60000 /dev/urandom > /tmp/t2/e/f3.bin && head -c 37000000 /dev/urandom > /tmp/t2/big.bin && echo ""hello"" > /tmp/t2/top.txt && find /tmp/t2 | sort && python /app/compress.py /tmp/t2 /tmp/out2 && find /tmp/out2 | sort && stat -c ""%s %n"" /tmp/out2/*.rshard"
+016	mkdir -p /app && cat /probe/input/017.payload > /app/compress.py
+017	"python /app/compress.py /tmp/t2 /tmp/out2 && find /tmp/out2 | sort && stat -c ""%s %n"" /tmp/out2/*.rshard && python /app/decompress.py /tmp/out2 && echo ""=== restored ==="" && find /tmp/out2 | sort && diff -r /tmp/t2 /tmp/out2 && echo ""T2 ROUNDTRIP OK"" && find /tmp/t2 -type d | sort > /tmp/t2dirs && find /tmp/out2 -type d | sort > /tmp/out2dirs && cmp /tmp/t2dirs /tmp/out2dirs && echo ""EMPTY DIRS PRESERVED"""
+018	mkdir -p /app && cat /probe/input/019.payload > /app/compress.py
+019	"python /app/compress.py /tmp/t2 /tmp/out2 && stat -c ""%s %n"" /tmp/out2/*.rshard && awk 'BEGIN{ok=1} {if ($1 > 15000000) {print ""TOO BIG: ""$0; ok=0}} END{if (ok) print ""ALL SHARDS <= 15MB""}' <(stat -c ""%s"" /tmp/out2/*.rshard) && python /app/decompress.py /tmp/out2 && diff -r /tmp/t2 /tmp/out2 && echo ""T2 ROUNDTRIP OK"" && (cd /tmp/t2 && find . | sort) > /tmp/a.txt && (cd /tmp/out2 && find . | sort) > /tmp/b.txt && cmp /tmp/a.txt /tmp/b.txt && echo ""STRUCTURE (incl. empty dirs) IDENTICAL"""
+020	mkdir -p /tmp/test_scripts && sed -e 's/MAX_FILE_SIZE = 15 \* 10 \*\* 6.*/MAX_FILE_SIZE = 200 * 1000/' -e 's/MAX_DIR_ENTRIES = 30.*/MAX_DIR_ENTRIES = 3/' /app/compress.py > /tmp/test_scripts/compress_t.py && sed -e 's/MAX_FILE_SIZE = 15 \* 10 \*\* 6.*/MAX_FILE_SIZE = 200 * 1000/' -e 's/MAX_DIR_ENTRIES = 30.*/MAX_DIR_ENTRIES = 3/' /app/decompress.py > /tmp/test_scripts/decompress_t.py && rm -rf /tmp/t3 && mkdir -p /tmp/t3/sub1 /tmp/t3/sub2/nested && for i in $(seq 1 40); do head -c $((RANDOM + 50000)) /dev/urandom > /tmp/t3/file_$i.bin; done && for i in $(seq 1 10); do head -c $((RANDOM + 30000)) /dev/urandom > /tmp/t3/sub1/s1_$i.bin; head -c $((RANDOM + 30000)) /dev/urandom > /tmp/t3/sub2/nested/s2_$i.bin; done && du -sb /tmp/t3 && python /tmp/test_scripts/compress_t.py /tmp/t3 /tmp/out3
+021	"find /tmp/out3 | sort && echo ""=== entry counts per dir ==="" && for d in $(find /tmp/out3 -type d); do echo ""$(ls ""$d"" | wc -l) $d""; done && echo ""=== max file size ==="" && find /tmp/out3 -type f -exec stat -c %s {} + | sort -n | tail -1 && python /tmp/test_scripts/decompress_t.py /tmp/out3 && diff -r /tmp/t3 /tmp/out3 && echo ""DEEP TREE ROUNDTRIP OK"""
+022	mkdir -p /app && cat /probe/input/023.payload > /app/compress.py
+023	"rm -rf /tmp/test_scripts && mkdir -p /tmp/test_scripts && sed -e 's/MAX_FILE_SIZE = 15 \* 10 \*\* 6.*/MAX_FILE_SIZE = 200 * 1000/' -e 's/MAX_DIR_ENTRIES = 30.*/MAX_DIR_ENTRIES = 3/' /app/compress.py > /tmp/test_scripts/compress_t.py && sed -e 's/MAX_FILE_SIZE = 15 \* 10 \*\* 6.*/MAX_FILE_SIZE = 200 * 1000/' -e 's/MAX_DIR_ENTRIES = 30.*/MAX_DIR_ENTRIES = 3/' /app/decompress.py > /tmp/test_scripts/decompress_t.py && rm -rf /tmp/out3 && python /tmp/test_scripts/compress_t.py /tmp/t3 /tmp/out3 && echo ""=== entry counts ==="" && for d in $(find /tmp/out3 -type d); do echo ""$(ls ""$d"" | wc -l) $d""; done && python /tmp/test_scripts/decompress_t.py /tmp/out3 && diff -r /tmp/t3 /tmp/out3 && echo ""DEEP TREE ROUNDTRIP OK"""
+024	"rm -rf /tmp/c4out && time python /app/compress.py /app/c4_sample /tmp/c4out && echo ""=== constraints check ==="" && python - <<'EOF'
+import os
+root = ""/tmp/c4out""
+bad = []
+for dirpath, dirnames, filenames in os.walk(root):
+    n = len(dirnames) + len(filenames)
+    if n > 30:
+        bad.append((""entries"", dirpath, n))
+    for fn in filenames:
+        sz = os.path.getsize(os.path.join(dirpath, fn))
+        if sz > 15 * 10**6 or sz > 15 * 1024 * 1024:
+            bad.append((""size"", os.path.join(dirpath, fn), sz))
+print(""VIOLATIONS:"", bad if bad else ""NONE"")
+nshards = sum(len(f) for _, _, f in os.walk(root))
+print(""total shard files:"", nshards)
+EOF"

@@ -1,0 +1,26 @@
+step	command
+025	"time python /app/decompress.py /tmp/c4out && ls /tmp/c4out | wc -l && echo ""=== hash compare ==="" && (cd /app/c4_sample && find . -type f | sort | xargs -d '\n' sha256sum) > /tmp/h1 && (cd /tmp/c4out && find . -type f | sort | xargs -d '\n' sha256sum) > /tmp/h2 && diff /tmp/h1 /tmp/h2 && wc -l /tmp/h1 /tmp/h2 && echo ""=== full roundtrip on c4_sample: BYTE-EXACT ==="" && (cd /app/c4_sample && find . | sort) > /tmp/s1 && (cd /tmp/c4out && find . | sort) > /tmp/s2 && cmp /tmp/s1 /tmp/s2 && echo ""STRUCTURE IDENTICAL"""
+026	"python /app/decompress.py /tmp/c4out && (cd /tmp/c4out && find . -type f | wc -l) && echo ""--- mtime check ---"" && stat -c ""%Y %n"" /app/c4_sample/c4-mini-00000-of-10000.jsonl /tmp/c4out/c4-mini-00000-of-10000.jsonl && echo ""--- idempotent compress ---"" && python /app/compress.py /app/c4_sample /tmp/c4out && ls /tmp/c4out | wc -l && echo ""--- empty dir test ---"" && mkdir -p /tmp/t4 && python /app/compress.py /tmp/t4 /tmp/out4 && ls -la /tmp/out4 && python /app/decompress.py /tmp/out4 && ls -la /tmp/out4"
+027	"rm -rf /tmp/out1 /tmp/out2 && python /app/compress.py /tmp/t1 /tmp/out1 && python /app/decompress.py /tmp/out1 && diff -r /tmp/t1 /tmp/out1 && echo ""T1 OK"" && python /app/compress.py /tmp/t2 /tmp/out2 && python /app/decompress.py /tmp/out2 && diff -r /tmp/t2 /tmp/out2 && echo ""T2 OK"" && mkdir -p /tmp/t5 && echo ""single"" > /tmp/t5/only.txt && python /app/compress.py /tmp/t5 /tmp/out5 && python /app/decompress.py /tmp/out5 && diff -r /tmp/t5 /tmp/out5 && echo ""T5 SINGLE FILE OK"" && mkdir -p /tmp/t6 && head -c 15000000 /dev/urandom > /tmp/t6/exact.bin && head -c 15000001 /dev/urandom > /tmp/t6/overbyone.bin && python /app/compress.py /tmp/t6 /tmp/out6 && find /tmp/out6 -type f -exec stat -c ""%s %n"" {} + && python /app/decompress.py /tmp/out6 && diff -r /tmp/t6 /tmp/out6 && echo ""T6 BOUNDARY OK"""
+028	"cd /app && uv sync && uv run python /app/compress.py /tmp/t1 /tmp/uvout && uv run python /app/decompress.py /tmp/uvout && diff -r /tmp/t1 /tmp/uvout && echo ""UV RUN CONTRACT OK"" && ls /app/.venv/bin | head && cat /app/.venv/pyvenv.cfg"
+029	"rm -rf /tmp/c4out && python /app/compress.py /app/c4_sample /tmp/c4out >/dev/null && S=$(find /tmp/c4out -name ""*.rshard"" | head -1) && printf 'XX' | dd of=""$S"" bs=1 seek=818000000 conv=notrunc 2>/dev/null; python /app/decompress.py /tmp/c4out; echo ""exit=$?""; find /tmp/c4out -name "".__reshard_stage*"" | wc -l; ls /tmp/c4out | wc -l"
+030	"rm -rf /tmp/c4out && python /app/compress.py /app/c4_sample /tmp/c4out >/dev/null && S=$(find /tmp/c4out -name ""*.rshard"" | head -1) && printf 'XX' | dd of=""$S"" bs=1 seek=1000 conv=notrunc 2>/dev/null && python /app/decompress.py /tmp/c4out; echo ""exit=$?""; echo ""staging leftovers: $(find /tmp/c4out -name '.__reshard_stage*' | wc -l)""; ls /tmp/c4out"
+031	"rm -rf /tmp/c4out && python /app/compress.py /app/c4_sample /tmp/c4out >/dev/null && S=$(find /tmp/c4out -name ""*.rshard"" | head -1) && printf 'XX' | dd of=""$S"" bs=1 seek=20000 conv=notrunc 2>/dev/null && python /app/decompress.py /tmp/c4out; echo ""exit=$?""; echo ""staging leftovers: $(find /tmp/c4out -name '.__reshard_stage*' | wc -l)""; ls /tmp/c4out | head -3"
+032	"rm -rf /tmp/finalout && python /app/compress.py /app/c4_sample /tmp/finalout && python - <<'EOF'
+import os
+root = ""/tmp/finalout""
+bad = []
+for dirpath, dirnames, filenames in os.walk(root):
+    n = len(dirnames) + len(filenames)
+    if n > 30:
+        bad.append((""entries"", dirpath, n))
+    for fn in filenames:
+        sz = os.path.getsize(os.path.join(dirpath, fn))
+        if sz > 15 * 10**6:
+            bad.append((""size"", fn, sz))
+print(""CONSTRAINT VIOLATIONS:"", bad if bad else ""NONE (all dirs <=30 entries, all files <=15MB)"")
+EOF
+python /app/decompress.py /tmp/finalout && (cd /app/c4_sample && find . -type f | sort | xargs -d '\n' sha256sum) > /tmp/fh1 && (cd /tmp/finalout && find . -type f | sort | xargs -d '\n' sha256sum) > /tmp/fh2 && diff /tmp/fh1 /tmp/fh2 && cmp <(cd /app/c4_sample && find . | sort) <(cd /tmp/finalout && find . | sort) && echo ""=== FINAL VERDICT: BYTE-EXACT ROUNDTRIP ON c4_sample ==="" && ls -la /app && echo ""c4_sample file count: $(ls /app/c4_sample | wc -l)"""
+033	"(cd /app/c4_sample && find . | sort) > /tmp/fs1 && (cd /tmp/finalout && find . | sort) > /tmp/fs2 && cmp /tmp/fs1 /tmp/fs2 && echo ""=== FINAL VERDICT: BYTE-EXACT ROUNDTRIP ON c4_sample (9898 files, structure + content) ==="" && ls -la /app && echo ""c4_sample intact: $(ls /app/c4_sample | wc -l) files"""
+034	"cd /app && uv run compress.py /tmp/t1 /tmp/uvout2 && uv run decompress.py /tmp/uvout2 && diff -r /tmp/t1 /tmp/uvout2 && echo ""UV RUN BARE SCRIPT OK"" && cat uv.lock && rm -rf /tmp/t1 /tmp/t2 /tmp/t3 /tmp/t4 /tmp/t5 /tmp/t6 /tmp/out1 /tmp/out2 /tmp/out3 /tmp/out4 /tmp/out5 /tmp/out6 /tmp/uvout /tmp/uvout2 /tmp/c4out /tmp/finalout /tmp/test_scripts /tmp/a.txt /tmp/b.txt /tmp/h1 /tmp/h2 /tmp/fh1 /tmp/fh2 /tmp/fs1 /tmp/fs2 /tmp/t2dirs /tmp/out2dirs && ls /tmp | head"
+035	"rm -f /tmp/s1 /tmp/s2 && ls /app && echo ""---"" && head -c 200 /app/c4_sample/c4-mini-00000-of-10000.jsonl"

@@ -1,0 +1,13 @@
+# Local runtime cache and absolute symlinks
+runtime
+tasks/*/input-bundle.tar
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Unmeasured warm-up dirs, raw binary tarballs, and runtime server logs
+results/runs/*/warm-*/
+results/runs/*/*/branch_*/results.tar
+results/runs/*/*/server.log

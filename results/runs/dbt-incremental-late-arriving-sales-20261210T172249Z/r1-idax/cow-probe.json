@@ -1,0 +1,16 @@
+{
+  "file_path": "/app/database/retail.duckdb",
+  "file_size_bytes": 500445184,
+  "total_4k_pages": 122179,
+  "sampled_offsets": 2048,
+  "unmodified_offsets": 1875,
+  "unmodified_4way_shared_pfn": 40,
+  "unmodified_4way_shared_pct": 2.13,
+  "unmodified_all_idax_aperture": 40,
+  "modified_offsets": 173,
+  "modified_write_isolated": 173,
+  "modified_with_private_ram": 173,
+  "unique_host_pfns": 8072,
+  "total_present_vm_page_refs": 8192,
+  "dedup_ratio": 1.015
+}

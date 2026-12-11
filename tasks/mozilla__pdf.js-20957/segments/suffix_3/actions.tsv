@@ -1,0 +1,5 @@
+step	command
+001	cat package.json
+002	npx gulp unittestcli
+003	sed -n '1,200p' test/reporter.js
+004	npx gulp unittestcli

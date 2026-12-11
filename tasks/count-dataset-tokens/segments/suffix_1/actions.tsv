@@ -1,0 +1,44 @@
+step	command
+010	cd /app && python3 count_tokens.py
+011	"mkdir -p /app && sed 's|f""https://huggingface.co/datasets/{DATASET}/resolve/main/metadata/train-00000-of-00001.parquet""|""/app/train-00000-of-00001.parquet""|g' /probe/input/012.payload > /app/count_tokens.py && chmod +x /app/count_tokens.py"
+012	cd /app && python3 count_tokens.py
+013	"cd /app && python3 -c ""
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-1.5B-Instruct')
+print('vocab size:', tok.vocab_size)
+print('bos:', tok.bos_token, tok.bos_token_id)
+print('eos:', tok.eos_token, tok.eos_token_id)
+print('add_bos_token:', tok.add_bos_token if hasattr(tok, 'add_bos_token') else 'N/A')
+t = 'Hello world, this is a test.'
+enc = tok.encode(t)
+enc_ns = tok.encode(t, add_special_tokens=False)
+print('encode len:', len(enc), 'no-special len:', len(enc_ns))
+print('first ids:', enc[:3])
+out = tok(t)
+print('tokenizer() input_ids len:', len(out['input_ids']))
+"""
+014	"cd /app && python3 -c ""
+from datasets import load_dataset
+from transformers import AutoTokenizer
+
+ds = load_dataset('ryanmarten/OpenThoughts-1k-sample', 'metadata', split='train')
+print(ds)
+tok = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-1.5B-Instruct')
+
+science = [ex for ex in ds if ex['domain'] in ('physics','chemistry','biology')]
+print('science rows:', len(science))
+
+tr = sum(len(tok.encode(ex['deepseek_reasoning'])) for ex in science)
+sol = sum(len(tok.encode(ex['deepseek_solution'])) for ex in science)
+print('reasoning:', tr, 'solution:', sol, 'total:', tr+sol)
+
+# per-domain breakdown
+from collections import defaultdict
+d = defaultdict(lambda: [0,0])
+for ex in science:
+    d[ex['domain']][0] += len(tok.encode(ex['deepseek_reasoning']))
+    d[ex['domain']][1] += len(tok.encode(ex['deepseek_solution']))
+for k,v in sorted(d.items()):
+    print(k, v, sum(v))
+"" 2>&1 | grep -v Warning"
+015	cat /app/answer.txt && echo && ls -la /app/

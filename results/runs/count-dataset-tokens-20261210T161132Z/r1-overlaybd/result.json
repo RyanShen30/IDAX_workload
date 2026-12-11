@@ -1,0 +1,1416 @@
+{
+  "task_id": "count-dataset-tokens",
+  "mode": "overlaybd",
+  "round": 1,
+  "cpus": 2,
+  "memory_mib": 2048,
+  "concurrent_sandboxes": 4,
+  "vsock_reconnect": "fast",
+  "restore_prefault_budget_bytes": 131072,
+  "actions": [
+    {
+      "segment": "prefix",
+      "branch": "branch_0",
+      "workdir": "/app",
+      "actions": [
+        {
+          "step": "000",
+          "exit_code": 0,
+          "wall_ns": 3553298,
+          "cpu_seconds": 0.0026699999999999996
+        },
+        {
+          "step": "001",
+          "exit_code": 0,
+          "wall_ns": 1166458803,
+          "cpu_seconds": 1.091961
+        },
+        {
+          "step": "002",
+          "exit_code": 0,
+          "wall_ns": 27404513412,
+          "cpu_seconds": 27.222828
+        },
+        {
+          "step": "003",
+          "exit_code": 0,
+          "wall_ns": 215757119,
+          "cpu_seconds": 0.15992999999999924
+        },
+        {
+          "step": "004",
+          "exit_code": 0,
+          "wall_ns": 3731304,
+          "cpu_seconds": 0.0020150000000001
+        },
+        {
+          "step": "005",
+          "exit_code": 0,
+          "wall_ns": 264099366,
+          "cpu_seconds": 0.32954300000000103
+        },
+        {
+          "step": "006",
+          "exit_code": 0,
+          "wall_ns": 3640706,
+          "cpu_seconds": 0.002380000000002269
+        },
+        {
+          "step": "007",
+          "exit_code": 0,
+          "wall_ns": 2601742,
+          "cpu_seconds": 0.0021829999999987137
+        },
+        {
+          "step": "008",
+          "exit_code": 0,
+          "wall_ns": 63792617,
+          "cpu_seconds": 0.03701300000000174
+        },
+        {
+          "step": "009",
+          "exit_code": 0,
+          "wall_ns": 7644451,
+          "cpu_seconds": 0.005072999999995886
+        }
+      ],
+      "wall_ns": 29135792818,
+      "cpu_seconds": 28.855596,
+      "drain_head_pipelines": true
+    },
+    {
+      "segment": "suffix_0",
+      "branch": "branch_0",
+      "workdir": "/app",
+      "actions": [
+        {
+          "step": "010",
+          "exit_code": 1,
+          "wall_ns": 2369095269,
+          "cpu_seconds": 2.443585
+        },
+        {
+          "step": "011",
+          "exit_code": 0,
+          "wall_ns": 7906791,
+          "cpu_seconds": 0.004765999999999604
+        },
+        {
+          "step": "012",
+          "exit_code": 0,
+          "wall_ns": 2819011476,
+          "cpu_seconds": 2.9373009999999997
+        },
+        {
+          "step": "013",
+          "exit_code": 0,
+          "wall_ns": 2117114560,
+          "cpu_seconds": 2.1644370000000004
+        },
+        {
+          "step": "014",
+          "exit_code": 0,
+          "wall_ns": 3620572166,
+          "cpu_seconds": 3.655769000000001
+        },
+        {
+          "step": "015",
+          "exit_code": 0,
+          "wall_ns": 7797180,
+          "cpu_seconds": 0.0036919999999991404
+        }
+      ],
+      "wall_ns": 10941497442,
+      "cpu_seconds": 11.20955,
+      "drain_head_pipelines": true
+    },
+    {
+      "segment": "suffix_1",
+      "branch": "branch_1",
+      "workdir": "/app",
+      "actions": [
+        {
+          "step": "010",
+          "exit_code": 1,
+          "wall_ns": 3120515272,
+          "cpu_seconds": 3.1318479999999997
+        },
+        {
+          "step": "011",
+          "exit_code": 0,
+          "wall_ns": 16888535,
+          "cpu_seconds": 0.007924000000000042
+        },
+        {
+          "step": "012",
+          "exit_code": 0,
+          "wall_ns": 3019940478,
+          "cpu_seconds": 3.1254079999999993
+        },
+        {
+          "step": "013",
+          "exit_code": 0,
+          "wall_ns": 2118911190,
+          "cpu_seconds": 2.1993610000000015
+        },
+        {
+          "step": "014",
+          "exit_code": 0,
+          "wall_ns": 3722097371,
+          "cpu_seconds": 3.772817
+        },
+        {
+          "step": "015",
+          "exit_code": 0,
+          "wall_ns": 7886855,
+          "cpu_seconds": 0.0038330000000001974
+        }
+      ],
+      "wall_ns": 12006239701,
+      "cpu_seconds": 12.241191,
+      "drain_head_pipelines": true
+    },
+    {
+      "segment": "suffix_2",
+      "branch": "branch_2",
+      "workdir": "/app",
+      "actions": [
+        {
+          "step": "010",
+          "exit_code": 1,
+          "wall_ns": 3121027830,
+          "cpu_seconds": 3.1149020000000003
+        },
+        {
+          "step": "011",
+          "exit_code": 0,
+          "wall_ns": 9024224,
+          "cpu_seconds": 0.006867999999999874
+        },
+        {
+          "step": "012",
+          "exit_code": 0,
+          "wall_ns": 2920590434,
+          "cpu_seconds": 3.0287339999999996
+        },
+        {
+          "step": "013",
+          "exit_code": 0,
+          "wall_ns": 2117971249,
+          "cpu_seconds": 2.206219000000001
+        },
+        {
+          "step": "014",
+          "exit_code": 0,
+          "wall_ns": 3670418396,
+          "cpu_seconds": 3.722661999999998
+        },
+        {
+          "step": "015",
+          "exit_code": 0,
+          "wall_ns": 8244101,
+          "cpu_seconds": 0.0056469999999997356
+        }
+      ],
+      "wall_ns": 11847276234,
+      "cpu_seconds": 12.085031999999998,
+      "drain_head_pipelines": true
+    },
+    {
+      "segment": "suffix_3",
+      "branch": "branch_3",
+      "workdir": "/app",
+      "actions": [
+        {
+          "step": "010",
+          "exit_code": 1,
+          "wall_ns": 3121172866,
+          "cpu_seconds": 3.1308290000000003
+        },
+        {
+          "step": "011",
+          "exit_code": 0,
+          "wall_ns": 8118534,
+          "cpu_seconds": 0.006982999999999517
+        },
+        {
+          "step": "012",
+          "exit_code": 0,
+          "wall_ns": 2970102583,
+          "cpu_seconds": 3.1095550000000007
+        },
+        {
+          "step": "013",
+          "exit_code": 0,
+          "wall_ns": 2118929726,
+          "cpu_seconds": 2.1963589999999993
+        },
+        {
+          "step": "014",
+          "exit_code": 0,
+          "wall_ns": 3670676956,
+          "cpu_seconds": 3.7188920000000003
+        },
+        {
+          "step": "015",
+          "exit_code": 0,
+          "wall_ns": 7769213,
+          "cpu_seconds": 0.003888999999999143
+        }
+      ],
+      "wall_ns": 11896769878,
+      "cpu_seconds": 12.166507,
+      "drain_head_pipelines": true
+    }
+  ],
+  "observations": [
+    {
+      "physical_union_bytes": 1150476288,
+      "file_cache_union_bytes": 805318656,
+      "regular_guest_cache_bytes": 805306368,
+      "source_body_cache_bytes": 12288,
+      "source_index_cache_bytes": 98304,
+      "body_io_fds": [
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        }
+      ],
+      "cgroup_memory_peak_bytes": 1491533824,
+      "cgroup_memory_current_bytes": 1491529728,
+      "files": [
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496145,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496150,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234026,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234034,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234042,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496208,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496213,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627184,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627189,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496148,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23496173,
+          "resident_bytes": 98304
+        }
+      ],
+      "processes": [
+        {
+          "pid": 1086822,
+          "resident_pfn_bytes": 52940800
+        },
+        {
+          "pid": 1086852,
+          "resident_pfn_bytes": 17522688
+        },
+        {
+          "pid": 1086942,
+          "resident_pfn_bytes": 1083875328
+        }
+      ],
+      "scope": "L1 host PFN union: cgroup processes plus resident runtime backing; file cache = guest regular-file cache plus rootfs source bodies",
+      "stage": "prefix",
+      "monotonic_ns": 120267591149974,
+      "sandbox_count": 1
+    },
+    {
+      "physical_union_bytes": 2555453440,
+      "file_cache_union_bytes": 884342784,
+      "regular_guest_cache_bytes": 884310016,
+      "source_body_cache_bytes": 32768,
+      "source_index_cache_bytes": 45056,
+      "body_io_fds": [
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        }
+      ],
+      "cgroup_memory_peak_bytes": 3061317632,
+      "cgroup_memory_current_bytes": 3061313536,
+      "files": [
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496145,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496150,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234026,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234034,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234042,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496208,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496213,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627184,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627189,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496148,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627224,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627226,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627222,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627225,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627223,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627227,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496210,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23496173,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/mem_overlaybd/overlaybd.commit",
+          "kind": "ram",
+          "device": 2049,
+          "inode": 23627201,
+          "resident_bytes": 1080578048
+        }
+      ],
+      "processes": [
+        {
+          "pid": 1086822,
+          "resident_pfn_bytes": 65073152
+        },
+        {
+          "pid": 1086852,
+          "resident_pfn_bytes": 40136704
+        },
+        {
+          "pid": 1086942,
+          "resident_pfn_bytes": 1084084224
+        },
+        {
+          "pid": 1087259,
+          "resident_pfn_bytes": 201515008
+        },
+        {
+          "pid": 1087279,
+          "resident_pfn_bytes": 199991296
+        },
+        {
+          "pid": 1087299,
+          "resident_pfn_bytes": 201342976
+        }
+      ],
+      "scope": "L1 host PFN union: cgroup processes plus resident runtime backing; file cache = guest regular-file cache plus rootfs source bodies",
+      "stage": "fork-ready",
+      "monotonic_ns": 120272995931921,
+      "sandbox_count": 4
+    },
+    {
+      "physical_union_bytes": 3840118784,
+      "file_cache_union_bytes": 1119444992,
+      "regular_guest_cache_bytes": 1119412224,
+      "source_body_cache_bytes": 32768,
+      "source_index_cache_bytes": 45056,
+      "body_io_fds": [
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "flags": "02140000",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        },
+        {
+          "pid": 1086852,
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.data",
+          "flags": "02140002",
+          "direct": true
+        }
+      ],
+      "cgroup_memory_peak_bytes": 4800974848,
+      "cgroup_memory_current_bytes": 4735979520,
+      "files": [
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-ac67d3f35524e08db4f84a21c3999204a6835198053c931d07d5a84031ab1e4a/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496145,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-0ecd37a3b77f43fb63ddb41a530ef1761252fa455e752f2964593aa769076c31/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496150,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-3ae40717bea2fefe3d294c245c306a9fddee8efee9d8fe252eb8fa7df135835d/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234026,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-d8e2ba040886ceec83ab41e6a32aee0d916cf781b65992b141180fe81eb8951e/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234034,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-af2c1c5cd7be2acdc460d240e66b8b936c450cbc83d7333005eec3397f7c201f/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23234042,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-71c9f09b5e0cdf4d16c26a4421361fb34180614cacfbe9bcf892844278b03ad6/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496208,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-435ca41af7265dc049033b35c9c8e7aa2461548fde43407aa76f2191b4929e21/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496213,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-fae6af0a4bf00df47343df0ea4bbc33fdaa83de2e8d3c5de01d48dfac39c7d32/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627184,
+          "resident_bytes": 0
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/image-cache/commits/sha256-21b4a7ce90e5f8c13ec1919cd363291075a780f078ee6f29c4101d2f890a72d9/overlaybd.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627189,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/rootfs/snapshot.commit",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496148,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627224,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627226,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627222,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627225,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23627223,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23627227,
+          "resident_bytes": 12288
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.data",
+          "kind": "body",
+          "device": 2049,
+          "inode": 23496210,
+          "resident_bytes": 4096
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ/overlaybd/upper.index",
+          "kind": "index",
+          "device": 2049,
+          "inode": 23496173,
+          "resident_bytes": 8192
+        },
+        {
+          "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/mem_overlaybd/overlaybd.commit",
+          "kind": "ram",
+          "device": 2049,
+          "inode": 23627201,
+          "resident_bytes": 1080578048
+        }
+      ],
+      "processes": [
+        {
+          "pid": 1086822,
+          "resident_pfn_bytes": 56610816
+        },
+        {
+          "pid": 1086852,
+          "resident_pfn_bytes": 40067072
+        },
+        {
+          "pid": 1086942,
+          "resident_pfn_bytes": 1277227008
+        },
+        {
+          "pid": 1087259,
+          "resident_pfn_bytes": 698392576
+        },
+        {
+          "pid": 1087279,
+          "resident_pfn_bytes": 694697984
+        },
+        {
+          "pid": 1087299,
+          "resident_pfn_bytes": 639111168
+        }
+      ],
+      "scope": "L1 host PFN union: cgroup processes plus resident runtime backing; file cache = guest regular-file cache plus rootfs source bodies",
+      "stage": "tasks-complete",
+      "monotonic_ns": 120289137115800,
+      "sandbox_count": 4
+    }
+  ],
+  "fork_ns": [
+    973776492
+  ],
+  "fork_intervals": [
+    {
+      "generation": "s1",
+      "start_ns": 120267592236639,
+      "end_ns": 120268566013131,
+      "parent_work": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-ukr4PZ",
+      "children": [
+        "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-6tBWfm",
+        "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-J6pLq3",
+        "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/agentenv-fc-Kp6diB"
+      ]
+    }
+  ],
+  "verify": {
+    "branch_0": {
+      "answer_txt": 79586,
+      "matches_s14": true,
+      "s14_reasoning": 63841,
+      "s14_solution": 15745,
+      "s14_total": 79586,
+      "task": "count-dataset-tokens"
+    },
+    "branch_1": {
+      "answer_txt": 79586,
+      "matches_s14": true,
+      "s14_reasoning": 63841,
+      "s14_solution": 15745,
+      "s14_total": 79586,
+      "task": "count-dataset-tokens"
+    },
+    "branch_2": {
+      "answer_txt": 79586,
+      "matches_s14": true,
+      "s14_reasoning": 63841,
+      "s14_solution": 15745,
+      "s14_total": 79586,
+      "task": "count-dataset-tokens"
+    },
+    "branch_3": {
+      "answer_txt": 79586,
+      "matches_s14": true,
+      "s14_reasoning": 63841,
+      "s14_solution": 15745,
+      "s14_total": 79586,
+      "task": "count-dataset-tokens"
+    }
+  },
+  "passed": true,
+  "start_ns": 1574468967,
+  "capture_timings": [
+    {
+      "prepare_pause_ns": 397494,
+      "pause_ns": 333553,
+      "prepare_ns": 63941,
+      "save_ns": 636192171,
+      "capture_ns": 636591145,
+      "gc_enabled": false,
+      "idax": null,
+      "path": "/data/workload_pilot_runtime/runtime/aenv/firecracker-work/managed-snapshots/01a260b9-88f3-7f01-892b-599ee3957d9e/01a260ba-0886-7751-bece-44d0c16b2676/capture-timing.json",
+      "ram_export": {
+        "zero_pages": 254162,
+        "detected_zero_pages": 254162,
+        "zeroed_enabled": true,
+        "skipped_zero_pages": 103726,
+        "memory_size": 2147483648
+      },
+      "ram_layer_logical_bytes": 1080578048,
+      "ram_layer_allocated_bytes": 1080582144,
+      "operation": "s1-fork"
+    }
+  ],
+  "cgroup_memory_integral_gib_s": 112.3218505245478,
+  "memory_integral_duration_s": 54.258089701,
+  "memory_integral_samples": 1083,
+  "memory_integral_interval_ms": 50,
+  "memory_integral_scope": "start call through final task observation; excludes verify/downloads/cleanup",
+  "tool_wall_seconds": 75.827576073,
+  "tool_cpu_seconds": 76.557876,
+  "tool_command_count": 34,
+  "cgroup_memory_peak_bytes": 4800974848,
+  "cgroup_memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "physical_union_bytes": 3840118784,
+  "file_cache_union_bytes": 1119444992,
+  "cleanup": {
+    "new_processes": [],
+    "new_devices": [],
+    "new_native_server_fds": []
+  },
+  "cgroup_removed": true
+}

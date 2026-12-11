@@ -1,0 +1,52 @@
+step	command
+003	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+xml_agg = cur.execute('''
+    SELECT country_id, count(*),
+           sum(coalesce(length(shoton), 0) + coalesce(length(shotoff), 0) + coalesce(length(possession), 0))
+    FROM Match GROUP BY country_id ORDER BY country_id
+''').fetchall()
+rand_ids = [r[0] for r in cur.execute('SELECT match_api_id FROM Match ORDER BY (match_api_id * 1664525) % 1000003 LIMIT 5000').fetchall()]
+pt_sum = sum(cur.execute('SELECT coalesce(length(shoton),0)+coalesce(length(possession),0) FROM Match WHERE match_api_id=?', (mid,)).fetchone()[0] for mid in rand_ids)
+print('branch2_reads:', len(xml_agg), pt_sum)
+conn.close()
+PY"
+004	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET overall_rating = CASE WHEN overall_rating > 40 THEN overall_rating - 1 ELSE overall_rating END
+    WHERE id IN (SELECT id FROM Player_Attributes WHERE date LIKE '2014%' ORDER BY id LIMIT 2000)
+''')
+c1 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+print('branch2_r1:', c1, ckpt)
+conn.close()
+PY"
+005	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+cur.execute('PRAGMA journal_mode=WAL;')
+cur.execute('PRAGMA synchronous=FULL;')
+cur.execute('''
+    UPDATE Player_Attributes
+    SET potential = CASE WHEN potential < 93 THEN potential + 2 ELSE potential END
+    WHERE id IN (SELECT id FROM Player_Attributes WHERE date LIKE '2014%' ORDER BY id LIMIT 2000 OFFSET 2000)
+''')
+c2 = cur.rowcount
+conn.commit()
+ckpt = cur.execute('PRAGMA wal_checkpoint(PASSIVE);').fetchone()
+m_check = cur.execute('SELECT count(*), sum(coalesce(length(cross),0) + coalesce(length(corner),0)) FROM Match').fetchone()
+print('branch2_r2:', c2, ckpt, m_check)
+conn.close()
+PY"

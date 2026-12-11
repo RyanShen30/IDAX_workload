@@ -1,0 +1,23 @@
+{
+  "db_size_bytes": 597754880,
+  "integrity_check": "ok",
+  "match_count": 25979,
+  "match_sum_away_goals": 30160,
+  "match_sum_home_goals": 40127,
+  "pa_count": 183978,
+  "pa_sum_overall_rating": 12561543,
+  "pa_sum_potential": 13455675,
+  "pair_vals": [
+    [
+      155782,
+      "2015-10-16 00:00:00",
+      73
+    ],
+    [
+      505942,
+      "2016-02-18 00:00:00",
+      67
+    ]
+  ],
+  "task": "SQLite_494"
+}

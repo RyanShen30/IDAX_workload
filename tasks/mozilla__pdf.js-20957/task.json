@@ -1,0 +1,29 @@
+{
+  "task_id": "mozilla__pdf.js-20957",
+  "archive_dir": "/home/rashen/work/AgentSandboxBench/.artifacts/agentenv-workload-archive/20261024T153452Z-876603/raw/mozilla__pdf.js-20957-20261025T070430Z-983806",
+  "source_image": null,
+  "image": "localhost:15000/pilot/mozilla-pdfjs-20957:v1",
+  "workdir": "/testbed",
+  "cpus": 2,
+  "memory_mib": 2048,
+  "step_timeout_s": 600,
+  "prefix_steps": [
+    "000"
+  ],
+  "suffix_steps": [
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "total_archive_steps": 5,
+  "has_input_bundle": false,
+  "env": {
+    "npm_config_offline": "true",
+    "npm_config_cache": "/opt/offline-cache/npm-cache",
+    "npm_config_update_notifier": "false",
+    "PUPPETEER_SKIP_DOWNLOAD": "true"
+  },
+  "prefix_env": {},
+  "suffix_env": {}
+}

@@ -1,0 +1,11 @@
+{
+  "c4_sample_file_count": 9898,
+  "c4_sample_manifest_sha256": "b7106d28a55caa55240c3ed591522febf266fc55c339615dfe468ab871d7563f",
+  "compress_py_sha256": "0da3161161a3abfd8785830c88ec2d785bf0eaa42231b46d849f85d2820244ba",
+  "decompress_py_sha256": "268a1111bc77095b7aedd298dea07bbbf32ad3b6d6fcf2da357ab3fef2ffd5b5",
+  "pyproject_toml_sha256": "bbf4f1c31268228eca7c207918a4fb5a4421de1ad4ba7b8996fb03ec0a783b61",
+  "task": "reshard-c4-data",
+  "verdict_step25_byte_exact": true,
+  "verdict_step33_byte_exact": true,
+  "verdict_step34_uv_ok": true
+}

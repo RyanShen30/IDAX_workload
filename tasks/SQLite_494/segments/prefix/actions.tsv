@@ -1,0 +1,36 @@
+step	command
+000	cp /opt/db/european_football_2_template.sqlite /workspace/football.sqlite && chmod 644 /workspace/football.sqlite && sync && ls -lh /workspace/football.sqlite
+001	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+print('journal_mode:', cur.execute('PRAGMA journal_mode=WAL;').fetchone())
+cur.execute('PRAGMA synchronous=FULL;')
+print('tables:', cur.execute(""SELECT name FROM sqlite_master WHERE type='table'"").fetchall())
+print('counts:', {t: cur.execute(f'SELECT count(*) FROM ""{t}""').fetchone()[0]
+                  for t in ('Match', 'Player_Attributes', 'Player', 'Team', 'Team_Attributes')})
+cur.execute('CREATE INDEX IF NOT EXISTS idx_pa_player_date ON Player_Attributes(player_api_id, date);')
+conn.commit()
+print('baseline_pa:', cur.execute('SELECT count(*), sum(overall_rating), sum(potential) FROM Player_Attributes').fetchone())
+conn.close()
+PY"
+002	"python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect('/workspace/football.sqlite')
+cur = conn.cursor()
+# Warm-read hot Player_Attributes / Player / Team_Attributes B-trees before S1 handoff
+# (leaving the ~450 MiB Match XML blob pages to be read on-demand across the 4 forked VMs)
+pa_stats = cur.execute('''
+    SELECT substr(pa.date, 1, 4) AS yr, count(*), round(avg(pa.overall_rating), 2), count(distinct p.player_api_id)
+    FROM Player_Attributes pa
+    JOIN Player p ON pa.player_api_id = p.player_api_id
+    GROUP BY yr ORDER BY yr
+''').fetchall()
+ta_stats = cur.execute('SELECT count(*), avg(buildUpPlaySpeed) FROM Team_Attributes').fetchone()
+m_head = cur.execute('SELECT count(*), min(season), max(season) FROM Match').fetchone()
+print('warm_pa_years:', len(pa_stats), pa_stats[-3:])
+print('warm_ta:', ta_stats)
+print('match_head:', m_head)
+print('wal_ckpt:', cur.execute('PRAGMA wal_checkpoint(TRUNCATE);').fetchone())
+conn.close()
+PY"

@@ -1,0 +1,34 @@
+{
+  "task_id": "hf-model-inference",
+  "archive_dir": "/home/rashen/work/AgentSandboxBench/.artifacts/agentenv-workload-archive/20261024T153452Z-876603/raw/hf-model-inference-20261025T054751Z-972885",
+  "source_image": null,
+  "image": "localhost:15000/pilot/hf-model-inference:v1",
+  "workdir": "/app",
+  "cpus": 2,
+  "memory_mib": 3072,
+  "step_timeout_s": 300,
+  "prefix_steps": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "suffix_steps": [
+    "005",
+    "006",
+    "007",
+    "008",
+    "009",
+    "010",
+    "011"
+  ],
+  "total_archive_steps": 11,
+  "has_input_bundle": true,
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "prefix_env": {},
+  "suffix_env": {}
+}

@@ -1,0 +1,8 @@
+{
+  "answer_txt": 79586,
+  "matches_s14": true,
+  "s14_reasoning": 63841,
+  "s14_solution": 15745,
+  "s14_total": 79586,
+  "task": "count-dataset-tokens"
+}

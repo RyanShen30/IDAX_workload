@@ -1,0 +1,10 @@
+step	command
+000	[ -f '/root/.sdkman/bin/sdkman-init.sh' ] && source /root/.sdkman/bin/sdkman-init.sh || true
+001	ls
+002	cat README.adoc
+003	cat pom.xml
+004	bash -c 'source /root/.sdkman/bin/sdkman-init.sh && sdk current java'
+005	"export JAVA_HOME=/root/.sdkman/candidates/java/current PATH=""/root/.sdkman/candidates/java/current/bin:$PATH"" && mvn compile -DskipTests -B -o"
+006	ls -la /root/.sdkman/candidates/java
+007	tar -C /root/.sdkman/candidates/java -xf /opt/offline-cache/java-17.0.14-zulu.tar && mkdir -p /root/.m2 && tar -C /root/.m2 -xf /opt/offline-cache/m2-repo.tar && du -sh /root/.sdkman/candidates/java/17.0.14-zulu /root/.m2/repository
+008	ln -sfn 17.0.14-zulu /root/.sdkman/candidates/java/current && /root/.sdkman/candidates/java/current/bin/java -version 2>&1

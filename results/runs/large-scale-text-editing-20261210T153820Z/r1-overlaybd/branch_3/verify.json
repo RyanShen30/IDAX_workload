@@ -1,0 +1,6 @@
+{
+  "diff_rc": 0,
+  "expected_csv_sha256": "833cb9527dad306efe9f8f870497f6f519e3978e9c27f093bc56eb2935f41f97",
+  "output_csv_sha256": "833cb9527dad306efe9f8f870497f6f519e3978e9c27f093bc56eb2935f41f97",
+  "task": "large-scale-text-editing"
+}

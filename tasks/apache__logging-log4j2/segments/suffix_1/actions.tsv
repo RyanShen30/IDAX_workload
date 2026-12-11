@@ -1,0 +1,2 @@
+step	command
+009	"export JAVA_HOME=/root/.sdkman/candidates/java/current PATH=""/root/.sdkman/candidates/java/current/bin:$PATH"" && mvn compile -DskipTests -B -o"

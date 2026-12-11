@@ -1,0 +1,6 @@
+step	command
+000	"ls -la /app && python3 --version && pip list 2>/dev/null | grep -i -E ""torch|transformers|flask|pip"" || true"
+001	mkdir -p /app && cat /probe/input/002.payload > /app/download_model.py
+002	mkdir -p /app/model_cache && tar -C /app/model_cache -xf /opt/offline-model-cache.tar && ls -la /app/model_cache/sentiment_model
+003	printf '%s\n' 'write: required path argument is missing' >&2; exit 64
+004	mkdir -p /app && cat /probe/input/005.payload > /app/app.py

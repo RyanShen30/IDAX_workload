@@ -1,0 +1,42 @@
+{
+  "task_id": "count-dataset-tokens",
+  "archive_dir": "/home/rashen/work/AgentSandboxBench/.artifacts/agentenv-workload-archive/20261024T153452Z-876603/raw/count-dataset-tokens-20261025T060205Z-976683",
+  "source_image": null,
+  "image": "localhost:15000/pilot/count-dataset-tokens:v1",
+  "workdir": "/app",
+  "cpus": 2,
+  "memory_mib": 2048,
+  "step_timeout_s": 300,
+  "prefix_steps": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006",
+    "007",
+    "008",
+    "009"
+  ],
+  "suffix_steps": [
+    "010",
+    "011",
+    "012",
+    "013",
+    "014",
+    "015"
+  ],
+  "total_archive_steps": 16,
+  "has_input_bundle": true,
+  "env": {
+    "PIP_NO_INDEX": "1",
+    "PIP_FIND_LINKS": "/opt/offline-cache/wheels"
+  },
+  "prefix_env": {},
+  "suffix_env": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  }
+}

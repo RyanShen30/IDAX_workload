@@ -1,0 +1,182 @@
+step	command
+000	git clone --branch 0.5.3 /opt/offline-cache/pyknotid.git /app/pyknotid
+001	"ls -la /app/pyknotid && ls -la /app/pyknotid/pyknotid && python -c ""import numpy; print(numpy.__version__)"""
+002	python3 /probe/input/003-read.py
+003	python3 /probe/input/004-read.py
+004	ls /app/pyknotid/pyknotid/spacecurves /app/pyknotid/pyknotid/simplify /app/pyknotid/tests
+005	python3 /probe/input/006-read.py
+006	python3 /probe/input/007-read.py
+007	python3 /probe/input/008-read.py
+008	python3 /probe/input/009-read.py
+009	"cd /app/pyknotid && grep -rn ""np\.int\b\|np\.float\b\|np\.unicode\|np\.object\b\|np\.NaN\|np\.Inf\|np\.bool8\|np\.NAN\|n\.int\b\|n\.float\b\|np\.alltrue\|np\.sometrue\|np\.in1d\|np\.row_stack\|np\.trapz\|np\.issubsctype\|np\.safe_eval\|np\.round_\|np\.mat\b\|np\.find_common_type\|np\.maximum_sctype\|np\.deprecate\|np\.asfarray\|np\.set_string_function"" --include=""*.py"" --include=""*.pyx"" . | head -50"
+010	"cd /app/pyknotid && grep -rnE ""n(p)?\.(int|float|complex|bool|object|str|long|unicode)(_|[^(]|$)"" --include=""*.py"" --include=""*.pyx"" . | grep -vE ""n(p)?\.(int8|int16|int32|int64|uint8|uint16|uint32|uint64|float16|float32|float64|float128|complex64|complex128|bool_|str_|intp|intc|complex256|float_|longdouble)"" | head -60"
+011	python3 /probe/input/012-read.py
+012	python3 /probe/input/013-read.py
+013	python3 /probe/input/014-read.py
+014	python3 /probe/input/015-read.py
+015	wc -l /app/pyknotid/tests/*.py && cat /app/pyknotid/tests/test_knot.py
+016	"python --version; pip list 2>/dev/null | head -60; which python; python -c ""import sys; print(sys.prefix)"""
+017	cat /app/pyknotid/pyknotid/__init__.py /app/pyknotid/pyknotid/make/__init__.py /app/pyknotid/pyknotid/spacecurves/__init__.py /app/pyknotid/pyknotid/representations/__init__.py /app/pyknotid/pyknotid/utils.py
+018	cd /app/pyknotid && head -40 pyknotid/spacecurves/spacecurve.py pyknotid/spacecurves/knot.py pyknotid/spacecurves/link.py pyknotid/spacecurves/openknot.py pyknotid/spacecurves/periodiccell.py pyknotid/invariants.py pyknotid/representations/gausscode.py pyknotid/representations/planardiagram.py pyknotid/representations/representation.py pyknotid/representations/dtnotation.py pyknotid/make/named.py pyknotid/make/torus.py pyknotid/writhes.py pyknotid/simplify/octree.py pyknotid/spacecurves/complexity.py pyknotid/spacecurves/helpers.py pyknotid/spacecurves/geometry.py pyknotid/spacecurves/rotation.py
+019	"cd /app/pyknotid && head -30 pyknotid/visualise.py && grep -n ""^import\|^from\|^ *import\|^ *from"" pyknotid/visualise.py | head -30 && grep -rn ""vispy\|matplotlib\|mayavi"" pyknotid/*.py pyknotid/spacecurves/*.py pyknotid/make/*.py | grep -v ""\.pyc"" | grep ""import"" "
+020	"cd /app/pyknotid && grep -rn ""planarity\|networkx\|peewee\|appdirs\|requests\|tqdm"" --include=""*.py"" pyknotid/ | grep -v ""#"""
+021	"cd /app/pyknotid && cat pyknotid/io.py && grep -n ""import"" pyknotid/spacecurves/knot.py | head -20 && grep -n ""import"" pyknotid/spacecurves/periodiccell.py pyknotid/spacecurves/periodicline.py pyknotid/spacecurves/periodic.py pyknotid/make/__init__.py pyknotid/make/ideal.py 2>/dev/null | head"
+022	python3 /probe/input/023-read.py
+023	"which gcc g++ cc; gcc --version | head -1; pip install --quiet cython sympy pytest 2>&1 | tail -5; python -c ""import Cython, sympy, pytest; print('Cython', Cython.__version__, '| sympy', sympy.__version__, '| pytest', pytest.__version__)"""
+024	"pip install --quiet vispy 2>&1 | tail -3; python -c ""import vispy; print('vispy', vispy.__version__)"""
+025	"pip install --quiet networkx peewee appdirs requests tqdm matplotlib 2>&1 | tail -3; pip install --quiet planarity 2>&1 | tail -5; python -c ""
+for m in ['networkx','peewee','appdirs','requests','tqdm','matplotlib']:
+    mod = __import__(m); print(m, mod.__version__ if hasattr(mod,'__version__') else 'ok')
+try:
+    import planarity; print('planarity', planarity.__version__)
+except Exception as e:
+    print('planarity FAIL:', e)
+"""
+026	"cd /app/pyknotid && grep -rn ""from collections import\|from fractions import\|getargspec\|import imp\b\|np\.NaN\|np\.Inf\b\|n\.NaN\|n\.Inf\b\|np\.row_stack\|np\.trapz\|np\.product\|np\.cumproduct\|np\.round_\|np\.in1d\|np\.float_\|n\.float_\|np\.unicode\|np\.asfarray\|np\.issctype\|np\.issubsctype\|np\.deprecate\|np\.safe_eval\|np\.msort\|np\.find_common_type\|np\.maximum_sctype\|np\.set_string_function\|np\.disp\|np\.who\|np\.source\|np\.lookfor"" --include=""*.py"" --include=""*.pyx"" ."
+027	wc -l /app/pyknotid/pyknotid/spacecurves/spacecurve.py /app/pyknotid/pyknotid/spacecurves/knot.py /app/pyknotid/pyknotid/spacecurves/openknot.py /app/pyknotid/pyknotid/spacecurves/periodiccell.py /app/pyknotid/pyknotid/spacecurves/ccomplexity.pyx /app/pyknotid/pyknotid/invariants.py /app/pyknotid/pyknotid/simplify/octree.py /app/pyknotid/pyknotid/make/periodic_knot.py /app/pyknotid/pyknotid/make/torus.py /app/pyknotid/pyknotid/representations/gausscode.py /app/pyknotid/pyknotid/representations/dtnotation.py /app/pyknotid/pyknotid/representations/representation.py
+028	python3 /probe/input/029-read.py
+029	python3 /probe/input/030-read.py
+030	mkdir -p /app && cat /probe/input/031.payload > /app/fix_numpy_compat.py
+031	python /app/fix_numpy_compat.py
+032	"cd /app/pyknotid && grep -rnE ""n(p)?\.(int|float|complex|bool|object|str|long|unicode)(_|[^(]|$)"" --include=""*.py"" --include=""*.pyx"" pyknotid/ | grep -vE ""n(p)?\.(int8|int16|int32|int64|uint8|uint16|uint32|uint64|float16|float32|float64|float128|complex64|complex128|bool_|str_|intp|intc|complex256|float_|longdouble)""; echo ""---grep done (empty above = clean)---""; git diff --stat"
+033	"cd /app/pyknotid && python -W error::DeprecationWarning -c ""
+import pyknotid
+import pyknotid.make as mk
+import pyknotid.spacecurves as sp
+from pyknotid.spacecurves import Knot
+k = Knot(mk.three_twist(num_points=100))
+print('alexander(-1) =', k.alexander_polynomial(-1))
+print('gauss code =', k.gauss_code())
+"" 2>&1 | tail -20"
+034	cd /app/pyknotid && pip install --no-build-isolation --no-warn-script-location . 2>&1 | tail -25
+035	"pip install --quiet setuptools wheel 2>&1 | tail -2; python -c ""import setuptools; print('setuptools', setuptools.__version__)"" && cd /app/pyknotid && pip install --no-build-isolation --no-warn-script-location . 2>&1 | tail -25"
+036	"ls /usr/local/lib/python3.13/site-packages/pyknotid/*.so /usr/local/lib/python3.13/site-packages/pyknotid/spacecurves/*.so /usr/local/lib/python3.13/site-packages/pyknotid/simplify/*.so 2>&1; cd /tmp && python -c ""
+import pyknotid
+from pyknotid.spacecurves import chelpers, ccomplexity
+from pyknotid import cinvariants
+import pyknotid.make as mk
+import pyknotid.spacecurves as sp
+import numpy
+print('numpy', numpy.__version__)
+print('chelpers:', chelpers.__file__)
+print('ccomplexity:', ccomplexity.__file__)
+print('cinvariants:', cinvariants.__file__)
+
+k = sp.Knot(mk.three_twist(num_points=100))
+out = k.alexander_polynomial(-1)
+print('alexander_polynomial(-1) =', out)
+"""
+037	"cd /app/pyknotid && grep -rn ""ccomplexity\|cinvariants\|coctree"" --include=""*.py"" pyknotid/ | grep -v ""^Binary"""
+038	python3 /probe/input/039-read.py
+039	python3 /probe/input/040-read.py
+040	"cd /tmp && python -c ""
+import numpy as np
+from pyknotid.spacecurves import Knot, chelpers, ccomplexity
+from pyknotid import cinvariants
+from pyknotid import make as mk
+
+# --- chelpers: used by find_crossings / gauss_code (try_cython=True) ---
+k = Knot(mk.trefoil())
+g1 = k.gauss_code(recalculate=True, try_cython=True)
+g2 = k.gauss_code(recalculate=True, try_cython=False)
+assert str(g1) == str(g2) == '1+a,2-a,3+a,1-a,2+a,3-a', (g1, g2)
+print('chelpers find_crossings OK:', str(g1))
+
+# direct call of chelpers.find_crossings in its original context
+v = k.points[0].astype(float); dv = (k.points[1]-k.points[0]).astype(float)
+pts = np.ascontiguousarray(k.points[1:], dtype=float)
+sl = np.linalg.norm(np.diff(k.points, axis=0), axis=1).astype(float)
+res = chelpers.find_crossings(v, dv, pts, sl, 0, 1, max(sl)*10, 3)
+print('chelpers.find_crossings direct OK, n =', len(res))
+
+# --- cinvariants: vassiliev_degree_3 via Knot (uses cinvariants) ---
+k2 = Knot(mk.trefoil())
+v3 = k2.vassiliev_degree_3()
+assert v3 == -1, v3
+print('cinvariants vassiliev_degree_3 OK:', v3)
+
+# direct call of cinvariants.vassiliev_degree_3
+from pyknotid.invariants import _crossing_arrows_and_signs_numpy
+from pyknotid.representations.gausscode import GaussCode
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+arrows = _crossing_arrows_and_signs_numpy(gc, gc.crossing_numbers)
+print('arrows dtype:', arrows.dtype)
+print('cinvariants direct OK:', cinvariants.vassiliev_degree_3(arrows))
+
+# --- ccomplexity: second order writhes (original context in complexity.py) ---
+from pyknotid.spacecurves.complexity import second_order_writhes
+pts = mk.trefoil(num_points=20)
+r1 = second_order_writhes(pts, try_cython=True)
+r2 = second_order_writhes(pts, try_cython=False)
+print('ccomplexity second_order_writhes:', r1, 'py:', r2)
+assert np.allclose(r1, r2), (r1, r2)
+print('ccomplexity OK')
+"""
+041	python3 /probe/input/042-read.py
+042	"python -c ""
+import re
+r = re.compile('[ \n]*')
+print(repr(r.split('1+c,2-c')))
+print(repr(r.split('1+c\n2-c')))
+print(repr(r.split('1+c, 2-c')))
+print(repr(re.split('[ \n]*', 'abc')))
+"""
+043	cd /tmp && git clone --quiet /opt/offline-cache/pyknotid.git pyknotid-full 2>/dev/null; cd pyknotid-full && git log --oneline -- pyknotid/representations/gausscode.py | head -20
+044	cd /tmp/pyknotid-full && git show 076b63f --stat && git show 076b63f | head -120 && git tag --contains 076b63f | head; git log --oneline --all | head -30
+045	"cd /tmp/pyknotid-full && git tag -l && git log --oneline 0.5.3 | head -5; echo ---; git merge-base --is-ancestor 076b63f 441c807 && echo ""076b63f IS ancestor of 441c807"" || echo ""076b63f NOT ancestor of 441c807""; git log --oneline master | head -12; echo ---; git show 441c807:pyknotid/representations/gausscode.py | sed -n '175,185p'; echo ---; git show 441c807:pyknotid/make/torus.py | sed -n '12,16p'"
+046	"cd /tmp/pyknotid-full && git show ff1717d --stat && git show ff1717d | grep -E ""^[+-]"" | grep -v ""^[+-][+-]"" | head -100"
+047	"cd /tmp/pyknotid-full && git show ff1717d -- pyknotid/spacecurves/ccomplexity.pyx pyknotid/spacecurves/knot.py pyknotid/spacecurves/openknot.py pyknotid/simplify/octree.py pyknotid/representations/gausscode.py | grep -E ""^[+-]"" | grep -v ""^[+-][+-]""; echo ===TESTS===; git show ff1717d -- tests/ | grep -E ""^[+-]"" | grep -v ""^[+-][+-]"""
+048	"cd /tmp/pyknotid-full && git grep -nE ""n(p)?\.(int|float|bool|complex|long)\b"" master -- pyknotid/ | head; echo ---; git show 3d8752e | grep -E ""^[+-]"" | grep -v ""^[+-][+-]""; echo ---; git show 514a3f0 | grep -E ""^[+-]"" | grep -v ""^[+-][+-]"" | head"
+049	"cd /app/pyknotid && grep -rn ""re\.compile\|re\.split\|re\.findall\|re\.match\|re\.search\|re\.sub"" --include=""*.py"" --include=""*.pyx"" pyknotid/"
+050	python3 /probe/input/051-read.py
+051	cd /app/pyknotid && sed -n '100,160p' pyknotid/representations/gausscode.py && echo ===DT=== && sed -n '40,80p' pyknotid/representations/dtnotation.py
+052	mkdir -p /app && cat /probe/input/053.payload > /app/fix_regex_compat.py
+053	python /app/fix_regex_compat.py
+054	cd /app/pyknotid && pip install --no-build-isolation --no-warn-script-location . 2>&1 | tail -3 && cd /tmp && python -m pytest /app/pyknotid/tests/test_knot.py /app/pyknotid/tests/test_spacecurve.py -v 2>&1 | tail -40
+055	python3 /probe/input/056-read.py
+056	"python -c ""import planarity, inspect; print(planarity.__file__); print([n for n in dir(planarity.PGraph) if not n.startswith('_')])"" && python -c ""
+import inspect, planarity
+src = inspect.getsource(planarity.PGraph.embed_drawplanar)
+print(src)
+src2 = inspect.getsource(planarity.networkx_graph)
+print(src2[:3000])
+"""
+057	"python -c ""
+import networkx as nx
+import planarity
+
+# trefoil planar diagram as built by pyknotid
+from pyknotid.representations.gausscode import GaussCode
+from pyknotid.representations.planardiagram import PlanarDiagram
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+pd = PlanarDiagram(gc)
+g, duplicates, heights, first_edge = pd.as_networkx_extended()
+print('nodes:', list(g.nodes), 'edges:', list(g.edges))
+pg = planarity.PGraph(g)
+pg.embed_drawplanar()
+print('PGraph attrs:', [a for a in dir(pg) if not a.startswith('_')])
+try:
+    print('pos attr:', pg.pos)
+except Exception as e:
+    print('pos attr error:', e)
+g2 = planarity.networkx_graph(pg)
+print('nodes data:', list(g2.nodes(data=True))[:3])
+print('node attrs:', {n: list(d.keys()) for n, d in list(g2.nodes(data=True))[:3]})
+"""
+058	pip install 'planarity==0.8' 2>&1 | tail -6
+059	"pip install 'planarity==0.6' 2>&1 | tail -4 && python -c ""
+import planarity, inspect
+print('file:', planarity.__file__)
+print([a for a in dir(planarity.PGraph) if not a.startswith('_')])
+import pyknotid.representations.planardiagram as pdm
+from pyknotid.representations.gausscode import GaussCode
+from pyknotid.representations.planardiagram import PlanarDiagram
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+pd = PlanarDiagram(gc)
+g, duplicates, heights, first_edge = pd.as_networkx_extended()
+pg = planarity.PGraph(g)
+pg.embed_drawplanar()
+g2 = planarity.networkx_graph(pg)
+print('node attrs:', {n: list(d.keys()) for n, d in list(g2.nodes(data=True))[:3]})
+"""
+060	cd /tmp && python -m pytest /app/pyknotid/tests/test_knot.py /app/pyknotid/tests/test_spacecurve.py -v 2>&1 | tail -30

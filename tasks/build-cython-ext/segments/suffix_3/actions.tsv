@@ -1,0 +1,247 @@
+step	command
+061	"cd /tmp && python -c ""
+import numpy as np
+from pyknotid.spacecurves import Knot, Link, OpenKnot, SpaceCurve
+from pyknotid.spacecurves import chelpers, ccomplexity
+from pyknotid import cinvariants
+from pyknotid import make as mk
+from pyknotid.representations import GaussCode, Representation, DTNotation, PlanarDiagram
+
+# 1. GaussCode string parsing (was broken by re.split empty-match change)
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+print('GaussCode str OK:', str(gc).replace(chr(10),' '))
+gc2 = GaussCode.calculating_orientations('1+,2-,3+,1-,2+,3-')
+print('calculating_orientations OK:', str(gc2).replace(chr(10),' '))
+
+# 2. ccomplexity in original context (complexity.py)
+from pyknotid.spacecurves.complexity import second_order_writhes, higher_order_writhe_integral
+pts = mk.trefoil(num_points=15)
+r1 = second_order_writhes(pts, try_cython=True)
+r2 = second_order_writhes(pts, try_cython=False)
+assert np.allclose(r1, r2), (r1, r2)
+print('second_order_writhes cython==python:', [round(x,4) for x in r1])
+h1 = higher_order_writhe_integral(pts, try_cython=True)
+h2 = higher_order_writhe_integral(pts, try_cython=False)
+assert np.isclose(h1, h2), (h1, h2)
+print('higher_order_writhe_integral cython==python:', round(h1,4))
+
+# 3. cinvariants direct
+from pyknotid.invariants import _crossing_arrows_and_signs_numpy
+arrows = _crossing_arrows_and_signs_numpy(gc[0] if isinstance(gc[0], list) else gc._gauss_code[0], gc.crossing_numbers)
+print('vassiliev_degree_3 direct:', cinvariants.vassiliev_degree_3(arrows))
+k = Knot(mk.trefoil())
+assert k.vassiliev_degree_3() == -1
+print('Knot.vassiliev_degree_3:', k.vassiliev_degree_3())
+
+# 4. chelpers in original context
+g1 = k.gauss_code(recalculate=True, try_cython=True)
+g2 = k.gauss_code(recalculate=True, try_cython=False)
+assert str(g1) == str(g2)
+print('chellers gauss_code cython==python:', str(g1).replace(chr(10),' '))
+
+# 5. other invariants
+print('determinant:', k.determinant(), 'alexander_at_root((2,3,4)):', k.alexander_at_root((2,3,4)))
+print('alexander_polynomial(-1):', k.alexander_polynomial(-1))
+print('jones_polynomial:', k.jones_polynomial())
+print('hyperbolic_volume skipped; all checks passed')
+"" 2>&1 | grep -v ""^\s*$"" | tail -25"
+062	"cd /tmp && python -c ""
+import numpy as np
+from pyknotid.spacecurves import Knot
+from pyknotid import make as mk
+from pyknotid import cinvariants
+from pyknotid.representations import GaussCode
+
+# ccomplexity in original context (complexity.py) with raw points
+from pyknotid.spacecurves.complexity import second_order_writhes, higher_order_writhe_integral
+pts = mk.trefoil(num_points=15).points
+r1 = second_order_writhes(pts, try_cython=True)
+r2 = second_order_writhes(pts, try_cython=False)
+assert np.allclose(r1, r2), (r1, r2)
+print('second_order_writhes cython==python:', [round(x,4) for x in r1])
+h1 = higher_order_writhe_integral(pts, try_cython=True)
+h2 = higher_order_writhe_integral(pts, try_cython=False)
+assert np.isclose(h1, h2), (h1, h2)
+print('higher_order_writhe_integral cython==python:', round(h1,4))
+
+# cinvariants direct
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+from pyknotid.invariants import _crossing_arrows_and_signs_numpy
+arrows = _crossing_arrows_and_signs_numpy(gc._gauss_code[0], gc.crossing_numbers)
+print('vassiliev_degree_3 direct:', cinvariants.vassiliev_degree_3(arrows))
+k = Knot(mk.trefoil())
+assert k.vassiliev_degree_3() == -1
+print('Knot.vassiliev_degree_3:', k.vassiliev_degree_3())
+print('determinant:', k.determinant(), 'alexander_at_root((2,3,4)):', k.alexander_at_root((2,3,4)))
+print('alexander_polynomial(-1):', k.alexander_polynomial(-1))
+print('jones_polynomial:', k.jones_polynomial())
+print('ALL CHECKS PASSED')
+"" 2>&1 | tail -12"
+063	"cd /tmp && python -c ""
+import numpy as np
+from pyknotid.spacecurves import Knot
+from pyknotid import make as mk
+from pyknotid import cinvariants
+from pyknotid.representations import GaussCode
+from pyknotid.invariants import jones_polynomial
+
+from pyknotid.spacecurves.complexity import second_order_writhes, higher_order_writhe_integral
+pts = mk.trefoil(num_points=15).points
+r1 = second_order_writhes(pts, try_cython=True)
+r2 = second_order_writhes(pts, try_cython=False)
+assert np.allclose(r1, r2), (r1, r2)
+print('second_order_writhes cython==python:', [round(x,4) for x in r1])
+h1 = higher_order_writhe_integral(pts, try_cython=True)
+h2 = higher_order_writhe_integral(pts, try_cython=False)
+assert np.isclose(h1, h2), (h1, h2)
+print('higher_order_writhe_integral cython==python:', round(h1,4))
+
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+from pyknotid.invariants import _crossing_arrows_and_signs_numpy
+arrows = _crossing_arrows_and_signs_numpy(gc._gauss_code[0], gc.crossing_numbers)
+print('vassiliev_degree_3 direct:', cinvariants.vassiliev_degree_3(arrows))
+k = Knot(mk.trefoil())
+assert k.vassiliev_degree_3() == -1
+print('Knot.vassiliev_degree_3:', k.vassiliev_degree_3())
+print('jones_polynomial (invariants):', jones_polynomial(k.gauss_code(recalculate=True)))
+print('ALL CHECKS PASSED')
+"" 2>&1 | grep -E ""second_order|higher_order|vassiliev|jones|ALL|Error|assert"" "
+064	"cd /tmp && python -c ""
+import numpy as np
+from pyknotid import cinvariants
+from pyknotid.invariants import _crossing_arrows_and_signs_numpy, vassiliev_degree_3
+from pyknotid.representations import GaussCode
+
+for s in ['1+c,2-c,3+c,1-c,2+c,3-c', '1+a,2-a,3+a,1-a,2+a,3-a']:
+    gc = GaussCode(s)
+    arrows = _crossing_arrows_and_signs_numpy(gc._gauss_code[0], gc.crossing_numbers)
+    cy = cinvariants.vassiliev_degree_3(arrows)
+    py = vassiliev_degree_3(gc)
+    print(s, '-> cython:', cy, ' python:', py, ' match:', int(round(cy)) == int(py))
+"" 2>&1 | grep -E ""1\+[ca]|match|Error"""
+065	python3 /probe/input/066-read.py
+066	"cd /tmp && sed -n '448,470p' /usr/local/lib/python3.13/site-packages/pyknotid/invariants.py | cat -n | sed 's/^/    /' | awk '{printf ""%d: %s"", NR+447, substr($0, index($0,$2)); print """"}' 2>/dev/null || sed -n '448,470p' /usr/local/lib/python3.13/site-packages/pyknotid/invariants.py"
+067	"cd /tmp && grep -n ""def crossings_connectedness_order"" -A 30 /usr/local/lib/python3.13/site-packages/pyknotid/invariants.py | head -40; python -c ""
+from pyknotid.invariants import crossings_connectedness_order
+from pyknotid.representations import GaussCode
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+out = crossings_connectedness_order(gc)
+print(type(out), out)
+"""
+068	"cd /tmp && python -c ""
+import traceback
+from pyknotid.spacecurves import Knot
+from pyknotid import make as mk
+from pyknotid.invariants import jones_polynomial
+k = Knot(mk.trefoil())
+try:
+    print(jones_polynomial(k.gauss_code(recalculate=True)))
+except Exception:
+    traceback.print_exc()
+"" 2>&1 | tail -20"
+069	"cd /tmp && sed -n '436,448p' /usr/local/lib/python3.13/site-packages/pyknotid/invariants.py && python -c ""
+from pyknotid.invariants import crossings_connectedness_order
+from pyknotid.representations import GaussCode, PlanarDiagram
+gc = GaussCode('1+c,2-c,3+c,1-c,2+c,3-c')
+pd = PlanarDiagram(gc)
+print('pd type:', type(pd))
+print('pd entries:', [type(x).__name__ for x in pd])
+out = crossings_connectedness_order(pd)
+print('out types:', [type(x).__name__ for x in out])
+print('out:', out)
+"""
+070	python3 /probe/input/071-read.py
+071	"cd /tmp && sed -n '40,80p' /usr/local/lib/python3.13/site-packages/pyknotid/representations/gausscode.py && python -c ""
+from pyknotid.representations import Representation
+from pyknotid.representations.gausscode import GaussCode
+from pyknotid.representations import planardiagram
+rep = Representation('1+c,2-c,3+c,1-c,2+c,3-c')
+print('rep type:', type(rep), 'is GC:', isinstance(rep, GaussCode))
+print('module of type(rep):', type(rep).__module__)
+print('module of GaussCode:', GaussCode.__module__)
+print('planardiagram module:', planardiagram.__file__)
+import pyknotid.representations.gausscode as g2
+print('same module obj:', g2 is __import__('pyknotid.representations.gausscode', fromlist=['x']))
+print('isinstance via planardiagram import:', end=' ')
+import sys
+from pyknotid.representations import gausscode as g3
+print(isinstance(rep, g3.GaussCode))
+print('iterating rep:', [type(x).__name__ for x in rep])
+"""
+072	"cd /tmp && python -c ""
+import importlib, pkgutil, warnings, traceback
+import pyknotid
+ok, bad = [], []
+for m in pkgutil.walk_packages(pyknotid.__path__, prefix='pyknotid.'):
+    name = m.name
+    try:
+        importlib.import_module(name)
+        ok.append(name)
+    except Exception as e:
+        bad.append((name, repr(e)))
+print('imported OK:', len(ok))
+for name, err in bad:
+    print('FAILED', name, '->', err)
+"" 2>&1 | grep -v ""Warning\|warn"" | tail -15"
+073	"cd /tmp && python -c ""
+import importlib, pkgutil
+import pyknotid
+ok, bad = [], []
+for m in pkgutil.walk_packages(pyknotid.__path__, prefix='pyknotid.'):
+    name = m.name
+    if name.endswith('.setup'):
+        continue
+    try:
+        importlib.import_module(name)
+        ok.append(name)
+    except Exception as e:
+        bad.append((name, repr(e)))
+print('imported OK:', len(ok))
+for name, err in bad:
+    print('FAILED', name, '->', err)
+print('modules:', ', '.join(sorted(ok)))
+"" 2>&1 | tail -12"
+074	"cd /tmp && python -c ""
+# Confirm which implementations the test paths use
+from pyknotid.spacecurves import Knot
+from pyknotid import make as mk
+k = Knot(mk.trefoil())
+import pyknotid.spacecurves.spacecurve as sc
+print('spacecurve uses chelpers module:', sc.chelpers.__name__, getattr(sc.chelpers, '__file__', ''))
+# vassiliev degree 3 path
+from pyknotid import invariants, cinvariants
+import inspect
+src = inspect.getsource(invariants.vassiliev_degree_3)
+print('vassiliev_degree_3 invariants src (first 600):')
+print(src[:600])
+"""
+075	"cd /tmp && python - <<'EOF'
+import pyknotid
+from pyknotid.spacecurves import chelpers, ccomplexity
+from pyknotid import cinvariants
+import pyknotid.make as mk
+import pyknotid.spacecurves as sp
+import numpy as np
+assert np.__version__ == '2.3.0', np.__version__
+assert 'site-packages' in pyknotid.__file__, pyknotid.__file__
+
+k = sp.Knot(mk.three_twist(num_points=100))
+out = k.alexander_polynomial(-1)
+print('SNIPPET OK - alexander_polynomial(-1) =', out)
+EOF"
+076	"cd /app && python -c ""
+import pyknotid
+from pyknotid.spacecurves import chelpers, ccomplexity
+from pyknotid import cinvariants
+import pyknotid.make as mk
+import pyknotid.spacecurves as sp
+k = sp.Knot(mk.three_twist(num_points=100))
+out = k.alexander_polynomial(-1)
+print('SNIPPET from /app OK:', out)
+"" 2>&1 | tail -1; cd /tmp && python -m pytest /app/pyknotid/tests/ --ignore=/app/pyknotid/tests/test_random_curves.py --ignore=/app/pyknotid/tests/test_catalogue.py 2>&1 | tail -3"
+077	"cd /usr/local/lib/python3.13/site-packages/pyknotid && grep -n ""re.compile"" representations/gausscode.py representations/dtnotation.py && grep -n ""dtype = complex\|isinstance(poly_val, complex)\|dtype=n.int_"" invariants.py | head -4 && grep -n ""dtype=int"" spacecurves/ccomplexity.pyx | head -2; echo ===DIFF===; git diff"
+078	"git -C /app/pyknotid diff && echo === && grep -c ""astype(int)\|astype(bool)\|dtype=bool\|dtype=float"" /usr/local/lib/python3.13/site-packages/pyknotid/spacecurves/spacecurve.py /usr/local/lib/python3.13/site-packages/pyknotid/spacecurves/openknot.py"
+079	"ls /app/pyknotid; find /app/pyknotid -name ""*.so"" -o -name ""build"" -type d -o -name ""*.egg-info"" | head; git -C /app/pyknotid status --short | head -20"
+080	"cd /app/pyknotid && python setup.py build_ext --inplace 2>&1 | tail -4 && find pyknotid -name ""*.so"""
+081	"echo ""=== tests from /app/pyknotid (source-tree context) ==="" && cd /app/pyknotid && python -m pytest tests/ --ignore=tests/test_random_curves.py --ignore=tests/test_catalogue.py 2>&1 | tail -2 && python -c ""from pyknotid.spacecurves import chelpers; print('source-tree chelpers:', chelpers.__file__)"" && echo ""=== tests from /tmp (site-packages context) ==="" && cd /tmp && python -m pytest /app/pyknotid/tests/ --ignore=/app/pyknotid/tests/test_random_curves.py --ignore=/app/pyknotid/tests/test_catalogue.py 2>&1 | tail -2 && python -c ""from pyknotid.spacecurves import chelpers, ccomplexity; from pyknotid import cinvariants, make as mk, spacecurves as sp; import pyknotid; print('installed pkg:', pyknotid.__file__); k=sp.Knot(mk.three_twist(num_points=100)); print('snippet out:', k.alexander_polynomial(-1))"" 2>&1 | tail -3"
+082	"rm -f /app/fix_numpy_compat.py /app/fix_regex_compat.py && rm -rf /tmp/pyknotid-full && ls /app && ls /app/pyknotid/tests && pip show pyknotid | head -4 && which analyse-knot-file plot-knot && python -c ""import numpy; print('final check: numpy', numpy.__version__)"""
